@@ -26,29 +26,10 @@ function drawVisit() {
     }
     for (const i of locationIds()) {
       const [x, y] = lotsMap[farm.positions[i]];
-      if (sites.includes(i) && farm.sites[i] < 2) {
-        box(x - 75, y - 94, 150, 102, '#65883644', 28);
-        icon(farm.sites[i] ? 11 : 19, x, y - 48, 44);
-      } else structure(i, x, y, farm);
+      drawSite(i, x, y, sites.includes(i) ? farm.sites[i] : 2, farm);
     }
     farm.decor.forEach((present, j) => {
-      if (present)
-        decor(
-          ...(tall
-            ? [
-                [565, 183],
-                [271, 1150],
-                [582, 1068],
-                [264, 1270],
-              ]
-            : [
-                [319, 151],
-                [853, 748],
-                [428, 775],
-                [950, 679],
-              ])[j],
-          j,
-        );
+      if (present) decor(...decorSpots[j], j);
     });
   }
   c.restore();
@@ -84,7 +65,7 @@ function drawNeighbors() {
   const data = social.data,
     scale = clamp(0.41 / cam.z, 0.64, 0.86);
   if (!visiting() && !menuOpen && !doing)
-    playerLabel(S.name, data?.id, sx(hero.x), sy(hero.y) - scale * cam.z * 165 - 13);
+    playerLabel(S.name, data?.id, sx(hero.x), sy(hero.y) + 14);
   if (!data || !connected()) return;
   const people = data.guests.filter((p) => p.id !== data.id);
   if (visiting())

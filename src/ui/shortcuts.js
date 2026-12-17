@@ -7,7 +7,7 @@ function shortcut(i) {
   if (i < 6) {
     let j = outputs[i],
       n = ready(i);
-    if (full(j)) return ['Kho đầy', () => openP('stock')];
+    if (full(j)) return ['Kho đầy', () => openP('stock'), true];
     if (n) return ['Thu ×' + n, () => collect(i), true];
     if (S.q[i].length) return [S.q[i].length + ' mẻ · ' + Math.ceil(S.q[i][0].left) + 's', panel];
     if (S.stock[inputs[i]]) return ['Chạy mẻ', () => queue(i), true];
@@ -51,16 +51,21 @@ function shortcut(i) {
 }
 function drawSign(i, name, x, y, size) {
   const z = cam.z,
-    [action, runAction, active] = shortcut(i);
-  const textSize = min(size, clamp(z * 24, 9, 13));
+    [action, , active] = shortcut(i);
+  const textSize = min(size, clamp(z * 17, 8, 13));
   c.font = textSize + 'px N';
-  let w = Math.ceil(max(c.measureText(name).width, c.measureText(action).width) + 10);
+  const compact = draft || (!active && z < 1 && !/\d+s/.test(action));
+  let w = Math.ceil(max(c.measureText(name).width, compact ? 0 : c.measureText(action).width) + 10);
   let row = textSize + 5;
   x = clamp(x, w / 2 + 1, W - w / 2 - 1);
   y = sy(places[i][1]) + 2;
-  if (draft) {
-    box(x - w / 2, y, w, row, '#60371f', 8);
+  if (compact) {
+    box(x - w / 2, y, w, row, '#684123e8', 8);
     txt(name, x, y + row / 2, textSize, '#fff4cd');
+    if (!draft) {
+      const [cx, cy] = point(x, y + row / 2);
+      spots.unshift({ x: cx, y: cy, w: w / 2 / z, h: row / 2 / z, fn: () => building(i) });
+    }
     return;
   }
   const h = row * 2;

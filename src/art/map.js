@@ -30,56 +30,53 @@ function world() {
 }
 // Leaves the context in world coordinates for either farm renderer.
 function beginLandscape() {
-  let z = cam.z,
-    top = sy(0),
-    left = sx(0);
+  const z = cam.z,
+    edge = (visiting() ? social.data?.owner.scene.land : S.land) === 1 && z > fit + 0.01 ? 145 : 0;
+  const top = sy(edge);
   box(0, 0, W, H, '#9ac655');
-  back(max(1, top + 6));
+  back(max(1, top + 18 * z));
   c.save();
-  c.translate(left, top);
+  c.translate(sx(0), sy(0));
   c.scale(z, z);
-  let ext = max(0, left / z),
-    south = max(0, (H - top) / z - MH);
-  if (ext > 0 || south > 0) {
-    box(-ext, 0, MW + ext * 2, MH + south, '#a6cf55');
-    seed = 324;
-    for (let k = 0; k < 950; k++) {
-      let x = R() * (MW + ext * 2) - ext,
-        y = R() * (MH + south);
-      if (x > 0 && x < MW && y < MH) continue;
-      e(x, y, R() * 12, 3, k % 2 ? '#e5f58266' : '#749d3b45');
-      if (k % 10 == 0) flower(x, y, 3, '#fff5cc');
+  const ext = max(0, sx(0) / z);
+  if (ext > 0 || sy(MH) < H) box(-ext, edge, MW + ext * 2, MH + H / z, '#92c74b');
+  c.drawImage(ground, 0, edge, MW, MH - edge, 0, edge, MW, MH - edge);
+  drawRipples(edge);
+  if (sy(MH) < H) {
+    const depth = (H - sy(MH)) / z;
+    for (let y = 0; y < depth + 130; y += 100)
+      for (let x = -ext; x < MW + ext + 190; x += 145)
+        c.drawImage(bush, x - 118 + sin(y + x) * 33, MH - 70 + y + cos(x) * 15, 244, 161);
+  }
+  if (edge)
+    for (let j = 0; j < 26; j++) c.drawImage(bush, 67 * j - 23, edge - 42 + sin(j) * 10, 114, 69);
+  for (let j = 0; j < ext; j += 120)
+    for (let y = edge + 110; y < MH + 180; y += 110) {
+      tree(-j + sin(y) * 25, y, 1.35);
+      tree(MW + j + cos(y) * 25, y, 1.25);
     }
+  for (let j = edge ? 2 : 0; j < 14; j++) {
+    const y = j * 93 + 28;
+    tree(94 + sin(j) * 36, y, 1.25);
+    tree(1550 + cos(j * 2) * 43, y, 1.35);
   }
-  c.drawImage(terrain, 0, 0);
-  if (ext > 0) {
-    for (let side of [-1, 1]) {
-      let mid = side < 0 ? 0 : MW;
-      c.save();
-      c.translate(mid, 0);
-      c.scale(side, 1);
-      for (let j = 0; j < ext; j += 145)
-        for (let k = 1; k < 9; k++) {
-          let x = j + 62 + sin(k * 3.4 + j) * 34,
-            y = (MH * k) / 9 + sin(j + k) * 34;
-          tree(x, y, 0.95 + 0.27 * cos(j + k));
-        }
-      c.restore();
-    }
+}
+function drawSite(i, x, y, state, view = S) {
+  structure(i, x, y, view);
+  if (state === 1 && view === S) {
+    circle(x, y - 43, 42, 1 - sec(S.sites[i]) / 5);
+    at(x, y - 43, 1, () => icon(11, 0, 0, 54), sin(t * 10) * 0.45);
+  } else if (state < 2) {
+    const canBuild = view === S && S.chapter >= gates[i];
+    e(x + 56, y - 80, 20, 19, canBuild ? '#e7fa95' : '#fff0bb');
+    icon(state === 1 || canBuild ? 11 : 19, x + 56, y - 80, 30);
   }
-  for (let j = 0; j < MW / 60; j++) c.drawImage(bush, 60 * j - 12, -26 + sin(j * 2) * 7, 113, 73);
-  for (let j = 0; j < 10; j++) {
-    let x = ((j + 0.2) * MW) / 10;
-    flower(x, 39 + cos(j * 2) * 6, 4, j % 2 ? '#fff7cc' : '#ffb244');
-  }
-  if (south > 0)
-    for (let j = 0; j < MW / 65; j++)
-      c.drawImage(bush, 65 * j - 15, MH - 7 + sin(j * 4) * 7, 124, 85);
 }
 function drawHomeFarm(z) {
   for (let j = 0; j < 3; j++) {
     let [x, y] = plot(6 * j + 1);
     if (j >= S.land) {
+      if (j === 1 && !draft && cam.z > fit + 0.01) continue;
       c.save();
       c.setLineDash([14, 10]);
       c.lineWidth = 3;
@@ -146,46 +143,28 @@ function drawHomeFarm(z) {
   });
   places.forEach(([x, y], i) => {
     if (i == 4) return;
-    if (sites.includes(i) && !built(i)) {
-      let buildingNow = S.sites[i] > 0,
-        canBuild = S.chapter >= gates[i];
-      c.save();
-      c.setLineDash([11, 9]);
-      c.strokeStyle = canBuild ? '#fffad8' : '#60753199';
-      c.lineWidth = 4;
-      box(x - 75, y - 94, 150, 102, canBuild ? '#fff6a764' : '#65883637', 28);
-      c.stroke();
-      c.restore();
-      if (buildingNow) {
-        circle(x, y - 43, 42, 1 - sec(S.sites[i]) / 5);
-        at(x, y - 43, 1, () => icon(11, 0, 0, 54), sin(t * 10) * 0.45);
-      } else {
-        icon(canBuild ? 11 : 19, x, y - 47, 54);
-        if (i < 6) txt(chain.indexOf(i) + 1, x - 51, y - 72, 22, '#fff8c4', '#776231', 4);
+    const finished = !sites.includes(i) || built(i);
+    drawSite(i, x, y, finished ? 2 : S.sites[i] > 0 ? 1 : 0);
+    if (finished && i < 6) {
+      let q = S.q[i],
+        u = q.find((o) => o.left > 0),
+        j = outputs[i],
+        blocked = full(j) && q.length;
+      if (u) {
+        circle(x + 51, y - 88, 30, 1 - u.left / u.total);
+        txt(Math.ceil(u.left), x + 51, y - 88, 22);
       }
-    } else {
-      structure(i, x, y);
-      if (i < 6) {
-        let q = S.q[i],
-          u = q.find((o) => o.left > 0),
-          j = outputs[i],
-          blocked = full(j) && q.length;
-        if (u) {
-          circle(x + 51, y - 88, 30, 1 - u.left / u.total);
-          txt(Math.ceil(u.left), x + 51, y - 88, 22);
-        }
-        if (ready(i)) {
-          let h = y - 126 + sin(t * 4) * 7;
-          circle(x - 8, h, 33, 1);
-          icon(20 + j, x - 8, h, 43);
-          hit(x - 8, h, 42, 42, () => {
-            collect(i);
-            save();
-            hud();
-          });
-        }
-        if (blocked) icon(36, x - 47, y - 79, 62);
+      if (ready(i)) {
+        let h = y - 126 + sin(t * 4) * 7;
+        circle(x - 8, h, 33, 1);
+        icon(20 + j, x - 8, h, 43);
+        hit(x - 8, h, 42, 42, () => {
+          collect(i);
+          save();
+          hud();
+        });
       }
+      if (blocked) icon(36, x - 47, y - 79, 62);
     }
     hit(x, y - 45, 79, 62, () => {
       move(x, y + 36);
@@ -195,24 +174,7 @@ function drawHomeFarm(z) {
   let scale = clamp(0.41 / z, 0.64, 0.86);
   if (!draft) {
     if (S.trucks.some(Boolean)) truck(places[12][0] + sin(t) * 80, places[12][1] + 30);
-    S.decor.forEach((j) =>
-      decor(
-        ...(tall
-          ? [
-              [565, 183],
-              [271, 1150],
-              [582, 1068],
-              [264, 1270],
-            ]
-          : [
-              [319, 151],
-              [853, 748],
-              [428, 775],
-              [950, 679],
-            ])[j],
-        j,
-      ),
-    );
+    S.decor.forEach((j) => decor(...decorSpots[j], j));
     obstacles.forEach(([x, y], i) => {
       if (S.cleared.includes(i)) return;
       if (i % 3 == 0) {
@@ -225,22 +187,15 @@ function drawHomeFarm(z) {
       } else flower(x, y - 12, 13, '#f98c58');
       hit(x, y - 12, 31, 27, () => openP('clear', i));
     });
-    let [px, py] = pond();
-    hit(px, py, 111, 72, () => openP('fish'));
-    hit(38, 631, 39, 200, () => openP('fish'));
+    tag('Câu cá', 390, 900);
+    hit(390, 900, 43, 16, () => openP('fish'));
     for (let j = 0; j < 3; j++) {
-      let [x, y] = tall
-        ? [
-            [598, 277],
-            [680, 687],
-            [408, 1140],
-          ][j]
-        : [
-            [485, 409],
-            [1012, 418],
-            [778, 625],
-          ][j];
-      x += sin(t * 0.55 + j) * 65;
+      let [x, y] = [
+        [519, 601],
+        [987, 374],
+        [973, 712],
+      ][j];
+      x += sin(t * 0.55 + j) * 48;
       person(x, y, 0.47, [j % 2, j, 0, 1], [j + 1, 0, 0, 1, 0], true);
       if (floor(t / 6) % 3 == j) {
         e(x + 39, y - 80, 27, 16, '#fff4cf');

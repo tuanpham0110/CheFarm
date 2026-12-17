@@ -84,6 +84,7 @@ cv.onpointerup = (e) => {
     let [x, y] = point(e.clientX, e.clientY),
       a = spots.find((v) => abs(v.x - x) < v.w && abs(v.y - y) < v.h);
     if (a) a.fn();
+    else if (fishingSpot(x, y)) openP('fish');
     else if (y > 0 && y < MH) move(x, y);
   }
 };

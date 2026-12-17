@@ -1,6 +1,6 @@
 // Each site owns a slot ID. Portrait and landscape share the same permutation.
-let lotsMap = [],
-  draft = null,
+const lotsMap = [...places, [1380, 497], [1235, 990]];
+let draft = null,
   chosen = -1,
   held = null,
   historySlots = [];
