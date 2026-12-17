@@ -66,9 +66,31 @@ function beginLandscape() {
   }
   c.drawImage(ground, 0, edge, MW, MH - edge, 0, edge, MW, MH - edge);
   drawRipples(edge);
+  if (ext > 0 || sy(MH) < H) {
+    for (const [x, y, size] of meadowTrees) {
+      if (x + 75 < -ext || x - 75 > MW + ext || sy(y - 145) > H || sy(y) < 0) continue;
+      tree(x, y, size);
+    }
+  }
   box(-ext, edge, MW + ext * 2, 48, grad(edge, edge + 48, '#94c74b', '#94c74b00'));
   if (edge) for (const x of [296, 564, 1030, 1492]) c.drawImage(bush, x - 47, edge - 29, 94, 56);
 }
+const meadowTrees = [
+  [-242, 340, 0.88],
+  [-162, 388, 0.6],
+  [ground.width + 157, 488, 0.82],
+  [ground.width + 265, 850, 0.64],
+  [-174, 974, 0.88],
+  [ground.width + 192, 1018, 0.98],
+  [1214, ground.height + 163, 0.96],
+  [1302, ground.height + 211, 0.63],
+  [441, ground.height + 345, 0.83],
+  [883, ground.height + 530, 1.03],
+  [1541, ground.height + 651, 0.72],
+  [223, ground.height + 825, 0.93],
+  [307, ground.height + 861, 0.65],
+  [1150, ground.height + 986, 0.88],
+];
 function drawSite(i, x, y, state, view = S) {
   structure(i, x, y, view);
   if (state === 1 && view === S) {
