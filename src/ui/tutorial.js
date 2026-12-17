@@ -39,10 +39,11 @@ function nextLesson() {
     if (field >= 0) return plotTip(0, 40, 'Chạm ô + đang sáng để gieo với 3 vàng.', field);
   }
   if (stage === 3)
-    return tip(3, 3, 'Mở Việc, nhận từng phần thưởng để mở Giàn phơi.', panel('quests'));
+    return tip(3, 3, 'Mở nhiệm vụ, nhận từng phần thưởng để mở Giàn phơi.', panel('quests'));
   if (stage === 4) {
     const dryer = () => visit(0);
-    if (completed()) return tip(4, 7, 'Mẻ đầu đã xong! Mở Việc để nhận thưởng.', panel('quests'));
+    if (completed())
+      return tip(4, 7, 'Mẻ đầu đã xong! Mở nhiệm vụ để nhận thưởng.', panel('quests'));
     if (S.sites[0] > 0)
       return tip(4, 29, 'Giàn phơi đang xây. Còn ' + sec(S.sites[0]) + ' giây.', dryer);
     if (!built(0) && S.gold < costs[0])
@@ -174,7 +175,7 @@ function handbook() {
       40,
       'Gieo, tưới và hái chè',
       'Chạm ô + để gieo với 3 vàng và 1 sức. Chạm giọt nước để tưới, rồi chờ búp xuất hiện. Hái trong 45 giây đầu để được giá tốt. Tưới lại gốc đã hái để có lứa mới.',
-      'Mở Canh tác',
+      'Mở Trồng trọt',
       'farm',
     ],
     [
@@ -187,14 +188,14 @@ function handbook() {
     [
       3,
       'Nhiệm vụ và mở khóa',
-      'Chạm Việc rồi chọn nút xanh ở nhiệm vụ đầu. Làm xong, nhận 35 vàng và 20 XP để chuyển sang nhiệm vụ mới. Nhận đủ ba phần thưởng đầu sẽ mở Giàn phơi.',
+      'Chạm biểu tượng nhiệm vụ bên trái rồi chọn nút xanh ở nhiệm vụ đầu. Làm xong, nhận 35 vàng và 20 XP để chuyển sang nhiệm vụ mới. Nhận đủ ba phần thưởng đầu sẽ mở Giàn phơi.',
       'Xem nhiệm vụ',
       'quests',
     ],
     [
       21,
       'Từ búp tươi đến gói chè',
-      'Xây và chạy lần lượt Giàn phơi, Máy sao, Máy vò, Lò sấy và Xưởng đóng gói. Ở mỗi trạm, chọn Chạy 1 mẻ, đợi xong rồi chọn Thu. Nhận thưởng trong Việc để mở trạm kế tiếp.',
+      'Xây và chạy lần lượt Giàn phơi, Máy sao, Máy vò, Lò sấy và Xưởng đóng gói. Ở mỗi trạm, chọn Chạy 1 mẻ, đợi xong rồi chọn Thu. Nhận thưởng trong Nhiệm vụ để mở trạm kế tiếp.',
       'Xem dây chuyền',
       'factory',
     ],
@@ -215,14 +216,14 @@ function handbook() {
     [
       5,
       'Thuê người và sắp xếp nhà',
-      'Chọn Thuê để trả bằng vàng hoặc sản phẩm. Mỗi ca kéo dài 10 phút và có thể tạm dừng. Người gieo vẫn dùng 3 vàng mỗi ô. Trong Sắp xếp, kéo nhà đến ô mới rồi chọn Lưu.',
+      'Chọn Nhân công bên trái để trả bằng vàng hoặc sản phẩm. Mỗi ca kéo dài 10 phút và có thể tạm dừng. Người gieo vẫn dùng 3 vàng mỗi ô. Trong Sắp xếp ở góc trên bên trái, kéo nhà đến ô mới rồi chọn Lưu.',
       'Xem nhân công',
       'staff',
     ],
     [
       39,
       'Điều khiển và lưu game',
-      'Chạm nhân vật để làm ô gần nhất. Trong Canh tác, chọn dụng cụ rồi vuốt qua nhiều ô. Kéo bản đồ, dùng hai ngón để phóng to hoặc chạm nút tâm ngắm để về toàn cảnh. Game tự lưu trên trình duyệt này.',
+      'Chạm nhân vật để làm ô gần nhất. Trong Trồng trọt, chọn dụng cụ rồi vuốt qua nhiều ô. Kéo bản đồ, dùng hai ngón để phóng to hoặc chạm nút tâm ngắm để về toàn cảnh. Game tự lưu trên trình duyệt này.',
     ],
   ];
   if (villageOnline)

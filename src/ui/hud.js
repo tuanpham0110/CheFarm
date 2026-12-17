@@ -135,42 +135,45 @@ function keyBtn(i, v, cmd, value = '') {
 }
 function setup() {
   $('village').hidden = !villageOnline;
-  $('side').hidden = true;
-  $('hint').hidden = true;
-  $('opt').hidden = true;
-  $('bar').innerHTML = [3, 11, 14, 10, 5, 43, 38]
-    .map((id, j) => {
-      const name = ['Nhiệm vụ', 'Xây dựng', 'Kho', 'Canh tác', 'Nhân công', 'Sắp xếp', 'Thêm'][j];
-      return keyBtn(
-        id,
-        name,
-        j === 5
-          ? 'arrangeMode()'
-          : "openP('" + ['quests', 'build', 'stock', 'farm', 'staff', '', 'more'][j] + "')",
-        '<span>' + ['Việc', 'Xây', 'Kho', 'Canh tác', 'Thuê', 'Sắp xếp', 'Thêm'][j] + '</span>',
-      );
-    })
-    .join('');
-  paintIcons($('bar'));
-  $('bar').firstChild.id = 'questBtn';
+  for (const [id, names, offset] of [
+    ['side', left, 0],
+    ['bar', bottom, left.length],
+  ]) {
+    const group = $(id);
+    group.innerHTML = names
+      .map((name, j) =>
+        keyBtn(
+          3 + offset + j,
+          name,
+          "openP('" + modes[offset + j] + "')",
+          id === 'bar' ? '<span>' + name.replace(' ', '<br>') + '</span>' : '',
+        ),
+      )
+      .join('');
+    paintIcons(group);
+  }
+  $('side').firstChild.id = 'questBtn';
+  $('side').children[2].id = 'staffBtn';
+  $('extras').innerHTML =
+    keyBtn(43, 'Sắp xếp', 'arrangeMode()') + keyBtn(38, 'Thêm', "openP('more')");
+  paintIcons($('extras'));
 }
 function hud() {
   updateLesson(true);
   if (villageOnline) villageHud();
   if (menuOpen) drawHands();
-  let info =
-    S.water +
-    ' • ' +
-    weather[S.weather] +
-    (villageOnline && W < 500 ? '' : ' • ' + new Date().toTimeString().slice(0, 5));
-  if ($('weather').dataset.k != info) {
-    $('weather').innerHTML = ico(1, 18) + info;
-    $('weather').dataset.k = info;
-    paintIcons($('weather'));
-  }
-  let k = [S.gold, S.stock[0], S.stock[6], S.en, S.xp, S.water, S.wear, S.chapter, S.sales].join(
-    '-',
-  );
+  const today = new Date();
+  const info = [
+    today.getDate() + '/' + month(),
+    today.toTimeString().slice(0, 5),
+    ['Đông', 'Xuân', 'Hạ', 'Thu'][floor((month() % 12) / 3)],
+    weather[S.weather],
+  ].join(' • ');
+  if ($('weather').textContent !== info) $('weather').textContent = info;
+  const q = tasks()[S.chapter];
+  const objective = q ? (completed() ? 'Nhận thưởng · ' : '› ') + q[0] : 'Long Cốc đã hồi sinh';
+  if ($('objective').textContent !== objective) $('objective').textContent = objective;
+  const k = [S.gold, S.en, S.xp, S.water, S.wear].join('-');
   if ($('top').dataset.k != k) {
     $('top').dataset.k = k;
     $('top').innerHTML =
@@ -183,23 +186,23 @@ function hud() {
       '<div class="meter"><i style="width:' +
       (level() == 12 ? 100 : (S.xp % 40) * 2.5) +
       '%"></i></div></button>' +
-      [0, 20, 26, 2]
+      [0, 1, 2]
         .map((v, j) =>
           keyBtn(
             v,
-            ['Vàng', 'Búp tươi • 500 g/mẻ', 'Gói chè • 100 g', 'Năng lượng'][j],
-            "openP('" + ['biz', 'stock', 'stock', 'rest'][j] + "')",
-            [S.gold, S.stock[0], S.stock[6], S.en][j],
+            ['Vàng', 'Nước', 'Năng lượng'][j],
+            "openP('" + ['biz', 'well', 'rest'][j] + "')",
+            [S.gold, S.water, S.en][j],
           ),
         )
-        .join('') +
-      keyBtn(39, 'Toàn cảnh', 'homeCam()');
+        .join('');
     paintIcons($('top'));
     ctx($('face').firstChild, () => person(40, 114, 0.68));
   }
   $('questBtn').classList.toggle('claim', completed());
   const duty = roles.filter((_, j) => onDuty(j)).length;
-  $('bar').children[4].querySelector('span').textContent = duty ? 'Ca ' + duty : 'Thuê';
+  $('staffBtn').dataset.count = duty || '';
+  $('staffBtn').dataset.tip = duty ? 'Nhân công · ' + duty + ' ca' : 'Nhân công';
 }
 function setTool(a) {
   closeMenu();

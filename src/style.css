@@ -148,13 +148,6 @@ button:active {
   border-radius: 50%;
   background: #afe5dd;
 }
-#time {
-  position: absolute;
-  top: 54px;
-  right: 3px;
-  font-size: clamp(10px, 2.8vw, 12px);
-  padding: 4px 6px;
-}
 #side {
   top: 22%;
   left: 7px;
@@ -190,16 +183,22 @@ button:active {
   width: 34px;
   height: 34px;
 }
+#hint,
+#objective {
+  position: absolute;
+  top: max(64px, calc(55px + env(safe-area-inset-top)));
+  left: 9px;
+  max-width: min(48vw, 320px);
+  text-align: left;
+  font-size: 13px;
+}
+#hint:not([hidden]) + #objective {
+  display: none;
+}
 #hint {
-  top: calc(94px + env(safe-area-inset-top));
-  left: 50%;
-  transform: translateX(-50%);
-  width: min(94vw, 374px);
   align-items: center;
-  background: #fff4cf;
-  padding: 4px 7px 4px 4px;
+  padding: 3px 5px;
   gap: 3px;
-  border-radius: 19px;
 }
 #hintAction {
   display: flex;
@@ -275,29 +274,6 @@ button:active {
 }
 .bookTopic p {
   margin: 0 0 6px;
-}
-@media (min-width: 800px) {
-  #hint {
-    top: max(12px, env(safe-area-inset-top));
-    left: 12px;
-    transform: none;
-    width: min(350px, calc(50vw - 180px));
-  }
-}
-@media (max-width: 799px) and (min-height: 511px) and (max-height: 660px) {
-  #hint {
-    top: calc(89px + env(safe-area-inset-top));
-    padding: 2px 5px;
-  }
-  #hintIcon {
-    display: none;
-  }
-  #hintAction {
-    font-size: 13px;
-  }
-  #hintTitle {
-    font-size: 14px;
-  }
 }
 #opt {
   right: 8px;
@@ -419,17 +395,6 @@ small {
     font-size: 18px;
     padding: 6px;
   }
-  #side {
-    top: 20%;
-    gap: 4px;
-  }
-  #side button {
-    height: min(8.5vh, 40px);
-  }
-  #side canvas {
-    width: 30px;
-    height: 30px;
-  }
 }
 @media (max-height: 510px) {
   #intro {
@@ -449,77 +414,26 @@ small {
   }
   #side {
     flex-wrap: wrap;
-    height: 56vh;
     left: 6px;
-    top: 26%;
   }
-  #side canvas {
-    height: 23px;
-    width: 23px;
-  }
-  #bar canvas {
-    width: 26px;
-    height: 26px;
-  }
-  #hint {
-    top: 50px;
-    left: 6px;
-    transform: none;
-    width: min(32vw, 265px);
-    padding: 4px;
-  }
-  #hintIcon {
-    display: none;
-  }
-  #hintAction {
-    font-size: 13px;
-  }
-  #hintTitle {
-    font-size: 14px;
-  }
-  #skipLesson {
-    width: 29px;
-    height: 29px;
-  }
-}
-@media (max-height: 510px) and (max-width: 500px) {
-  #hint {
-    width: 94vw;
-    left: 3vw;
-  }
-}
-@media (max-height: 510px) {
   #opt {
-    bottom: 66px;
+    bottom: 65px;
     flex-direction: row;
-  }
-  #tools {
-    bottom: 66px;
   }
 }
 #ui {
   z-index: 2;
 }
-#top {
-  top: max(6px, env(safe-area-inset-top));
-  left: 4px;
-  right: 4px;
-  gap: 4px;
-}
-#top button,
-#top #face {
-  padding: 1px 5px;
-  min-height: 35px;
-  gap: 2px;
+#top button {
   position: relative;
-  font-size: 13px;
 }
 #top button canvas {
   width: 23px !important;
   height: 23px !important;
 }
-#top #face {
-  padding: 0 7px 4px 2px;
+#top #face canvas {
+  width: 39px !important;
+  height: 39px !important;
 }
 #face .meter {
   position: absolute;
@@ -529,19 +443,8 @@ small {
   height: 5px;
   margin: 0;
 }
-#bar {
-  max-width: 485px;
-  gap: 5px;
-  bottom: max(8px, env(safe-area-inset-bottom));
-}
-#bar button {
-  padding: 6px 0;
-  border-radius: 14px;
-  justify-content: center;
-}
 #tools {
-  bottom: 68px;
-  gap: 5px;
+  bottom: max(93px, calc(85px + env(safe-area-inset-bottom)));
 }
 #tools button,
 #ring button {
@@ -549,15 +452,7 @@ small {
   height: 48px;
   font-size: 20px;
 }
-#veil {
-  background: #14382238;
-  align-items: end;
-  padding: 8px;
-}
 #panel {
-  max-height: 65dvh;
-  border-radius: 22px;
-  width: min(98%, 420px);
   box-shadow:
     0 5px #794520,
     0 0 26px #38511456;
@@ -667,42 +562,7 @@ h2 {
     box-shadow: 0 0 14px 5px #fffbac;
   }
 }
-@media (max-width: 355px) {
-  #top button,
-  #top #face {
-    font-size: 11px;
-    padding: 0 3px;
-  }
-  #top button canvas {
-    width: 19px !important;
-    height: 19px !important;
-  }
-  #bar {
-    gap: 2px;
-  }
-}
-@media (min-width: 760px) {
-  #veil {
-    align-items: center;
-    justify-items: end;
-    padding: 18px;
-  }
-  #panel {
-    max-height: 87dvh;
-    width: 340px;
-  }
-}
 @media (max-height: 500px) {
-  #bar button {
-    padding: 1px;
-  }
-  #bar canvas {
-    width: 24px !important;
-    height: 24px !important;
-  }
-  #tools {
-    bottom: 48px;
-  }
   #panel {
     max-height: 87dvh;
   }
@@ -747,28 +607,198 @@ h2 {
   border-top-color: #844321;
   border-bottom: none;
 }
-#bar button {
-  background: linear-gradient(#fff9dc, #ffdb90);
-}
-#top #face {
-  background: linear-gradient(#fffed6, #ffc664);
-}
-#statusBar {
-  position: fixed;
-  top: max(52px, calc(46px + env(safe-area-inset-top)));
-  left: 50%;
-  transform: translateX(-50%);
-  display: flex;
-  gap: 8px;
-}
-#statusBar button {
+#extras {
+  position: absolute;
+  top: max(10px, env(safe-area-inset-top));
+  left: 9px;
   display: flex;
   gap: 6px;
-  align-items: center;
-  font-size: 14px;
+}
+#extras button {
+  padding: 3px;
+  width: 38px;
+  height: 38px;
+}
+#extras canvas {
+  width: 25px !important;
+  height: 25px !important;
+  vertical-align: middle;
+}
+#statusBar {
+  position: absolute;
+  top: max(64px, calc(55px + env(safe-area-inset-top)));
+  right: 10px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 6px;
+  max-width: 47vw;
+}
+#statusBar button {
+  font-size: 12px;
+  padding: 5px 8px;
   white-space: nowrap;
-  padding: 4px 10px;
-  border-radius: 18px;
+}
+#statusBar #weather {
+  order: 1;
+}
+#side canvas,
+#bar canvas {
+  width: 34px !important;
+  height: 34px !important;
+  vertical-align: middle;
+}
+#staffBtn {
+  position: relative;
+}
+#staffBtn:not([data-count=''])::after {
+  content: attr(data-count);
+  position: absolute;
+  right: -4px;
+  top: -4px;
+  border-radius: 50%;
+  background: #387528;
+  color: #fff;
+  padding: 2px 5px;
+  font-size: 12px;
+}
+#questBtn.claim {
+  background: #fada58;
+}
+.editing #side,
+.editing #extras,
+.editing #objective,
+.editing #opt,
+.editing #hint {
+  display: none;
+}
+@media (max-width: 740px) {
+  #statusBar #weather {
+    order: -1;
+  }
+  #hintIcon {
+    display: none;
+  }
+  #hintTitle {
+    font-size: 13px;
+  }
+  #hintAction {
+    font-size: 12px;
+    line-height: 1.2;
+  }
+  #skipLesson {
+    width: 27px;
+    height: 27px;
+    font-size: 18px;
+  }
+  #bar button canvas {
+    width: 29px !important;
+    height: 29px !important;
+  }
+  #statusBar button {
+    font-size: clamp(10px, 2.8vw, 12px);
+    padding: 5px;
+  }
+}
+@media (max-width: 600px) {
+  #extras {
+    left: 6px;
+    right: 6px;
+    justify-content: space-between;
+  }
+  #extras button {
+    width: 34px;
+    height: 35px;
+  }
+  #top button {
+    padding: 3px 4px;
+    font-size: 13px;
+    gap: 1px;
+  }
+  #top #face canvas {
+    width: 33px !important;
+    height: 33px !important;
+  }
+  #side button,
+  #opt button {
+    width: 39px;
+    height: 39px;
+  }
+  #side button canvas {
+    width: 30px !important;
+    height: 30px !important;
+  }
+}
+@media (max-height: 700px) {
+  #side {
+    top: max(26%, 150px);
+    gap: 5px;
+  }
+  #hint {
+    padding: 2px 4px;
+  }
+  #hintAction {
+    font-size: 11px;
+  }
+  #hintTitle {
+    font-size: 12px;
+  }
+  #side button {
+    height: min(7vh, 39px);
+  }
+  #side button canvas {
+    width: 26px !important;
+    height: 26px !important;
+  }
+}
+@media (max-height: 510px) {
+  #hint,
+  #objective,
+  #statusBar {
+    top: max(51px, calc(42px + env(safe-area-inset-top)));
+  }
+  #hint {
+    max-width: min(48vw, 290px);
+  }
+  #hintIcon {
+    display: none;
+  }
+  #hintAction,
+  #hintTitle {
+    font-size: 12px;
+  }
+  #top,
+  #extras {
+    top: 5px;
+  }
+  #top #face canvas {
+    width: 31px !important;
+    height: 31px !important;
+  }
+  #side {
+    top: 112px;
+    height: calc(100vh - 172px);
+  }
+  #side button {
+    width: 34px;
+    height: clamp(27px, 8vh, 35px);
+  }
+  #side button canvas,
+  #bar button canvas {
+    width: 21px !important;
+    height: 21px !important;
+  }
+  #bar button {
+    font-size: 10px;
+    padding: 1px;
+  }
+  #opt button {
+    height: 31px;
+    width: 33px;
+  }
+  #tools {
+    bottom: 64px;
+  }
 }
 #village {
   background: linear-gradient(#639c33, #356823);
@@ -805,14 +835,6 @@ h2 {
   opacity: 0.75;
   cursor: wait;
 }
-#weather canvas {
-  vertical-align: middle;
-}
-@media (max-height: 500px) {
-  #statusBar {
-    display: none;
-  }
-}
 #hands:after {
   left: var(--pointer, 130px);
 }
@@ -820,48 +842,6 @@ h2 {
   bottom: auto;
   top: -10px;
   transform: rotate(180deg);
-}
-#bar button.claim {
-  background: #fada58;
-}
-#bar {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr) 1.48fr repeat(3, 1fr);
-  align-items: end;
-  max-width: 545px;
-  gap: clamp(2px, 1vw, 7px);
-}
-#bar button {
-  height: 53px;
-  gap: 1px;
-  justify-content: center;
-  font-size: clamp(10px, 2.8vw, 13px);
-  padding: 3px 0;
-}
-#bar button canvas {
-  width: 26px !important;
-  height: 26px !important;
-}
-#bar button:nth-child(4) {
-  height: 70px;
-  border: 3px solid #634119;
-  box-shadow:
-    inset 0 3px #eaff9b,
-    0 4px #315628,
-    0 6px 13px #53351855;
-  border-radius: 22px;
-  background: linear-gradient(#a9e146, #50902a);
-  color: #fffbd5;
-  text-shadow: 0 1px 2px #233f1c;
-  font-size: clamp(12px, 3vw, 15px);
-}
-#bar button:nth-child(4) canvas {
-  width: 39px !important;
-  height: 39px !important;
-  filter: drop-shadow(0 1px 1px #244619);
-}
-#tools {
-  bottom: 90px;
 }
 #body > button.green,
 #body > .ib.green {
@@ -983,25 +963,6 @@ h2 {
   opacity: 0.6;
 }
 @media (max-height: 500px) {
-  #bar button {
-    height: 37px;
-    font-size: 10px;
-  }
-  #bar button canvas {
-    height: 20px !important;
-    width: 20px !important;
-  }
-  #bar button:nth-child(4) {
-    height: 49px;
-    border-radius: 16px;
-  }
-  #bar button:nth-child(4) canvas {
-    width: 24px !important;
-    height: 24px !important;
-  }
-  #tools {
-    bottom: 64px;
-  }
   .editBar button {
     min-height: 34px;
   }
@@ -1061,6 +1022,22 @@ input:focus {
     font-size: 12px;
   }
 }
+@media (max-height: 510px) {
+  #side {
+    align-content: flex-start;
+  }
+  #ui:has(#tools button) #opt {
+    bottom: 116px;
+  }
+  #ui:has(#tools button) ~ #chatToggle {
+    bottom: 155px;
+  }
+}
+@media (min-height: 511px) and (max-width: 375px) {
+  #ui:has(#tools button) ~ #chatToggle {
+    bottom: 144px;
+  }
+}
 #statusBar #friends,
 #chatToggle {
   background: linear-gradient(#388e85, #245e55);
@@ -1073,10 +1050,27 @@ input:focus {
 @media (max-width: 375px) {
   #statusBar {
     gap: 4px;
+    right: 5px;
   }
   #statusBar button {
-    padding: 6px;
-    font-size: 13px;
+    padding: 5px 3px;
+    font-size: 10px;
+  }
+  #top button {
+    font-size: 11px;
+    padding: 3px;
+    gap: 1px;
+  }
+  #top button canvas {
+    width: 18px !important;
+    height: 18px !important;
+  }
+  #top #face canvas {
+    width: 29px !important;
+    height: 29px !important;
+  }
+  #bar button {
+    font-size: clamp(9px, 2.65vw, 10px);
   }
 }
 #gardens {
@@ -1179,7 +1173,7 @@ input:focus {
   position: fixed;
   z-index: 2;
   right: max(9px, env(safe-area-inset-right));
-  bottom: max(90px, calc(80px + env(safe-area-inset-bottom)));
+  bottom: max(97px, calc(90px + env(safe-area-inset-bottom)));
 }
 #chatToggle {
   font-size: 14px;
@@ -1240,7 +1234,7 @@ input:focus {
 }
 @media (max-height: 510px) {
   #chatToggle {
-    bottom: 63px;
+    bottom: 104px;
   }
   #chatDock {
     padding: 8px 12px;

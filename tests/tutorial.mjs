@@ -79,7 +79,7 @@ try {
   await advanceBy(9);
   await hint();
   await tap('Thu mẻ');
-  await tap('Mở Việc để nhận thưởng');
+  await tap('Mở nhiệm vụ để nhận thưởng');
   await tap('Nhận thưởng');
   await close();
   await p.reload();

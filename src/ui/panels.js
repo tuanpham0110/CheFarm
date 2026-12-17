@@ -167,7 +167,7 @@ function drawP() {
       break;
     }
     case 'farm':
-      title = 'Canh tác';
+      title = 'Trồng trọt';
       h =
         (S.jobs.length
           ? b('Dừng việc • ' + S.jobs.length, () => {
@@ -304,7 +304,8 @@ function drawP() {
         ).join('') +
         '</div>';
       const teaching = S.showTutorial && n === 3 && i === 0;
-      if (teaching && completed()) h += b('Mở Việc để nhận thưởng', () => openP('quests'), true);
+      if (teaching && completed())
+        h += b('Mở nhiệm vụ để nhận thưởng', () => openP('quests'), true);
       else if (teaching && q.length && !ready(i))
         h += lineP('Đợi đồng hồ đếm xong rồi chọn Thu để cất chè héo vào kho.');
       h += ib(
@@ -524,6 +525,7 @@ function drawP() {
       title = 'Nông trại';
       h =
         go('Hướng dẫn chơi', 'handbook') +
+        go('Kho · ' + S.stock[0] + ' mẻ búp tươi · ' + S.stock[6] + ' gói chè', 'stock') +
         b(villageOnline ? 'Ghé vườn và đổi tên' : 'Đổi tên nhân vật', openGardens) +
         (villageOnline ? go('Hội làng Long Cốc', 'village') : '') +
         '<div class="row">' +
