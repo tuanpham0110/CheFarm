@@ -1,6 +1,6 @@
 # CHE FARM • Long Cốc
 
-[Chơi ngay trên web](https://che-farm-long-coc.kh-ng-gian-l-4301.chatgpt.site) · [Kết quả rà soát và kiểm thử](docs/REVIEW-4.1.md)
+[Chơi ngay trên Vercel](https://che-farm-long-coc.vercel.app) · [Kết quả rà soát và kiểm thử](docs/REVIEW-4.1.md)
 
 Bản 4.1.0 có hai cách chơi. Bản web kết nối các nông trại qua Hội làng Long Cốc. Mở `dist/index.html` để chơi riêng, kể cả khi không có mạng. Cả hai bản dùng Canvas 2D và giao diện tiếng Việt.
 
@@ -45,6 +45,12 @@ npm run preview
 - `npm run build` tạo lại `dist/index.html` bằng Node.js thuần. Khi chỉ build, không cần cài gói npm.
 - `npm run preview` phục vụ riêng bản dist trên http://127.0.0.1:4173.
 - `npm run format` chuẩn hóa mã nguồn bằng Prettier.
+
+## Triển khai trên Vercel
+
+Dự án `pham-duc-tuan/che-farm-long-coc` dùng `vercel.json` ở thư mục gốc. Chạy `npm test` và `vercel deploy --prod` trong thư mục đã liên kết. Vercel chạy `npm run build:vercel` và xuất bản `dist/index.html` cùng hàm `api/village.js`. Khi chuyển máy, dùng `vercel link --project che-farm-long-coc --scope pham-duc-tuan` trước khi triển khai. Không đưa `.env.local` hoặc `.vercel/` vào Git.
+
+Hội làng trên Vercel dùng chung máy chủ D1 với [trang cũ](https://che-farm-long-coc.kh-ng-gian-l-4301.chatgpt.site). Giữ trang cũ hoạt động khi còn sử dụng API này. Tiến trình cá nhân lưu theo địa chỉ web nên người chơi đang dùng bản cũ có thể tiếp tục tại đó. Bản HTML mở trực tiếp từ máy được tạo bằng `npm run build` và không có Hội làng.
 
 ## Kiểm thử và triển khai Hội làng
 
