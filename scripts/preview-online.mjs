@@ -1,18 +1,17 @@
 // Local D1 adapter for Node 22.13+. Test data lives only while the server runs.
 import { DatabaseSync } from 'node:sqlite';
 import { createServer } from 'node:http';
-import { readFileSync } from 'node:fs';
+import { readFileSync, readdirSync } from 'node:fs';
 import { pathToFileURL } from 'node:url';
 import worker from '../sites/che-farm-long-coc/dist/server/index.js';
 
 export function onlineServer() {
   const db = new DatabaseSync(':memory:');
-  db.exec(
-    readFileSync(
-      new URL('../sites/che-farm-long-coc/dist/drizzle/0000_harvest.sql', import.meta.url),
-      'utf8',
-    ),
-  );
+  const migrations = new URL('../sites/che-farm-long-coc/dist/drizzle/', import.meta.url);
+  for (const file of readdirSync(migrations)
+    .filter((f) => f.endsWith('.sql'))
+    .sort())
+    db.exec(readFileSync(new URL(file, migrations), 'utf8'));
   const DB = {
     prepare: (sql) => ({
       bind: (...args) => ({
@@ -37,6 +36,7 @@ export function onlineServer() {
       const request = new Request('http://127.0.0.1:' + server.address().port + req.url, {
         method: req.method,
         headers: req.headers,
+        ...(req.method === 'POST' ? { body: req, duplex: 'half' } : {}),
       });
       const response = await worker.fetch(request, { DB });
       res.writeHead(response.status, Object.fromEntries(response.headers));

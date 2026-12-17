@@ -1,4 +1,4 @@
-// The build embeds the single-file game. Only daily harvest totals leave the browser.
+// The build includes the game and the opt-in garden service.
 const headers = { 'Cache-Control': 'no-store', 'X-Content-Type-Options': 'nosniff' };
 const reply = (data, status = 200) => Response.json(data, { status, headers });
 
@@ -43,8 +43,9 @@ async function village(request, db) {
 export default {
   async fetch(request, env) {
     const path = new URL(request.url).pathname;
-    if (path === '/api/village') {
+    if (path === '/api/village' || path === '/api/garden') {
       try {
+        if (path === '/api/garden') return await social(request, env.DB);
         return await village(request, env.DB);
       } catch {
         return reply({ error: 'unavailable' }, 503);

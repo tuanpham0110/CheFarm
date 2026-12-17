@@ -1,0 +1,8 @@
+CREATE TABLE garden_chat (
+  seq INTEGER PRIMARY KEY AUTOINCREMENT,
+  room TEXT NOT NULL,
+  sender TEXT NOT NULL,
+  name TEXT NOT NULL,
+  body TEXT NOT NULL,
+  sent INTEGER NOT NULL
+);

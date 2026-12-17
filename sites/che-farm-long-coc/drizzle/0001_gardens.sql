@@ -1,0 +1,7 @@
+CREATE TABLE gardens (
+  id TEXT PRIMARY KEY,
+  name TEXT NOT NULL,
+  room TEXT NOT NULL,
+  seen INTEGER NOT NULL,
+  scene TEXT NOT NULL
+);
