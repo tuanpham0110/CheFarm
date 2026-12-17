@@ -1,4 +1,4 @@
-import { readFileSync, mkdirSync, writeFileSync } from 'node:fs';
+import { readFileSync, mkdirSync, writeFileSync, copyFileSync } from 'node:fs';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { Script } from 'node:vm';
 const read = (p, encoding = 'utf8') => readFileSync(new URL('../' + p, import.meta.url), encoding);
@@ -38,6 +38,16 @@ export function page(dev = false, village = false) {
   for (const token of ['<!-- styles -->', '<!-- scripts -->'])
     if (template.split(token).length !== 2) throw Error('Missing or duplicate ' + token);
   return template
+    .replace(
+      'data:icon-placeholder',
+      village ? '/farmer.png' : 'data:image/png;base64,' + read('assets/farmer.png', 'base64'),
+    )
+    .replace(
+      '<!-- icon -->',
+      '<link rel="icon" type="image/png" href="data:image/png;base64,' +
+        read('assets/farmer.png', 'base64') +
+        '">',
+    )
     .replace('<!-- styles -->', () => styles)
     .replace('<!-- scripts -->', () => scripts + '\n<!--\n' + credits + '\n-->');
 }
@@ -46,5 +56,9 @@ if (process.argv[1] && pathToFileURL(process.argv[1]).href === import.meta.url) 
   mkdirSync(out, { recursive: true });
   const html = page(false, process.argv.includes('--village'));
   writeFileSync(new URL('index.html', out), html);
+  if (process.argv.includes('--village')) {
+    for (const name of ['farmer.png', 'che-farm.png'])
+      copyFileSync(new URL('../assets/' + name, import.meta.url), new URL(name, out));
+  }
   console.log(fileURLToPath(out) + 'index.html', Buffer.byteLength(html), 'bytes');
 }

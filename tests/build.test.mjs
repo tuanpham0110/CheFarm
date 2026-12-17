@@ -7,7 +7,11 @@ import { once } from 'node:events';
 test('Gói HTML tự chứa và có thể tạo lại', () => {
   const html = readFileSync(new URL('../dist/index.html', import.meta.url), 'utf8');
   assert.equal(html, page());
-  assert.doesNotMatch(html, /<(?:script|link|img|iframe|audio|video)\b[^>]*(?:src|href)\s*=/i);
+  assert.doesNotMatch(
+    html,
+    /<(?:script|link|img|iframe|audio|video)\b[^>]*(?:src|href)\s*=(?!["']data:)/i,
+  );
+  assert.match(html, /rel="icon" type="image\/png" href="data:image\/png;base64,iVBOR/);
   assert.ok(html.includes('SIL OPEN FONT LICENSE'));
   assert.ok(html.includes('chefarm_longcoc_53'));
 });
