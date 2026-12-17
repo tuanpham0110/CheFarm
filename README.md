@@ -2,13 +2,13 @@
 
 [Chơi ngay trên Vercel](https://che-farm-long-coc.vercel.app) · [Kết quả rà soát và kiểm thử](docs/REVIEW-4.1.md)
 
-Bản 4.3.0 có hai cách chơi. Bản web kết nối các nông trại qua Hội làng Long Cốc, ghé vườn và chat. Mở `dist/index.html` để chơi riêng, kể cả khi không có mạng. Cả hai bản dùng Canvas 2D và giao diện tiếng Việt.
+Bản 4.4.0 có hai cách chơi. Bản web kết nối các nông trại qua Hội làng Long Cốc, ghé vườn và chat. Mở `dist/index.html` để chơi riêng, kể cả khi không có mạng. Cả hai bản dùng Canvas 2D và giao diện tiếng Việt.
 
 ## Hướng dẫn chơi
 
-- Nông trại mới có hướng dẫn 5 bước. Chạm ô sáng để gieo, tưới và hái búp. Vào **Việc** nhận thưởng từng nhiệm vụ, sau đó xây **Giàn phơi**, chạy một mẻ và thu chè héo. Chạm thẻ hướng dẫn để tìm đúng ô hoặc mở bảng cần dùng.
+- Nông trại mới có hướng dẫn 5 bước. Chạm ô sáng để gieo, tưới và hái búp. Vào **Nhiệm vụ** nhận thưởng từng nhiệm vụ, sau đó xây **Giàn phơi**, chạy một mẻ và thu chè héo. Chạm thẻ hướng dẫn để tìm đúng ô hoặc mở bảng cần dùng.
 - Nhấn **×** để tắt. Vào **Thêm → Hướng dẫn chơi** để bật lại nếu chưa hoàn thành mẻ đầu. Bản lưu cũ giữ nguyên tiến độ và chỉ bật hướng dẫn khi bạn chọn.
-- Mở cẩm nang từ **Thêm** hoặc **Việc** bất cứ lúc nào. Bản web có thêm hai mục về Hội làng, ghé vườn và chat.
+- Mở cẩm nang từ **Thêm** hoặc **Nhiệm vụ** bất cứ lúc nào. Bản web có thêm hai mục về Hội làng, ghé vườn và chat.
 
 ## Đặt tên, ghé vườn và chat
 
@@ -25,12 +25,13 @@ Khi mất kết nối, tiếp tục chơi và bấm góp lại trong ngày. Máy
 
 ## Chơi bản 4
 
-- Chạm **Canh tác** ở giữa để chọn dụng cụ, hoặc chạm vào nhân vật. Nút **Thuê** bên phải mở danh sách ca làm việc. Nút chuyển thành **Ca** kèm số người khi có nhân sự đang làm.
+- Chạm **Trồng trọt** ở thanh dưới để chọn dụng cụ hoặc chạm vào nhân vật. Cột bên trái có **Nhiệm vụ**, **Thành tựu**, **Nhân công**, **Thông báo**, **Quà mỗi ngày**, **Tủ đồ** và **Doanh nghiệp**. Số trên nút **Nhân công** cho biết có bao nhiêu ca đang chạy.
+- Kéo bản đồ để tìm suối ở phía trái luống chè. Chạm mặt nước hoặc ao bên dưới cầu để câu cá. Dùng **＋** và **−** để thu phóng. Nhấn **⌖** để xem toàn cảnh, nhấn lại để trở về luống chè.
 - Mỗi ca 10 phút, không tự gia hạn. Người gieo nhận 24 vàng hoặc 1 cá, người tưới nhận 30 vàng hoặc 2 sữa, người hái nhận 45 vàng hoặc 3 trứng, thợ xưởng nhận 45 vàng hoặc 1 bánh trà. Thợ xưởng cần có xưởng đóng gói. Tạm dừng giữ thời gian còn lại.
 - Mỗi ô gieo vẫn tốn 3 vàng. Người tưới dùng nước giếng. Người hái và thợ xưởng dừng khi ngăn ra đầy. Thời gian hợp đồng vẫn trôi khi chờ nguyên liệu và khi tính bù. Người chơi tự chọn loại chè, bán và giao đơn.
-- Chạm hình nhà để xem chi tiết. Dòng dưới tên nhà hiển thị tác vụ hoặc yêu cầu mở khóa. Các nhãn xanh cho phép thao tác nhanh.
-- Chạm **Sắp xếp** để kéo nhà, hoặc chạm nhà rồi chọn ô đích. Có 14 vị trí đã dùng và 2 ô trống. Thả lên một nhà khác để đổi chỗ. Chọn **Lưu** để ghi lại. Khi xoay màn hình, nhà đi theo mã ô, không theo tọa độ pixel.
-- Các nút Sản xuất, Chợ và Giao đơn vẫn có trong **Thêm**.
+- Chạm hình nhà để xem chi tiết. Biểu tượng khóa đánh dấu các công trình cần làm nhiệm vụ trước khi xây. Phóng to để xem thêm thông tin trên biển tên. Các nhãn xanh cho phép thao tác nhanh.
+- Chạm nút **Sắp xếp** có bốn mũi tên ở góc trên bên trái để kéo nhà, hoặc chạm nhà rồi chọn ô đích. Có 14 vị trí đã dùng và 2 ô trống. Thả lên một nhà khác để đổi chỗ. Chọn **Lưu** để ghi lại. Khi xoay màn hình, nhà đi theo mã ô, không theo tọa độ pixel.
+- Thanh dưới có 8 mục, từ **Trồng trọt** đến **F&B**. Mở **Thêm** bằng nút ☰ để xem số búp tươi và gói chè trong kho, đọc hướng dẫn hoặc đổi tên.
 
 ## Chạy và sửa
 

@@ -91,6 +91,51 @@ try {
   let xy = await p.evaluate(() => [sx(places[0][0]), sy(places[0][1]) + 21]);
   await p.touchscreen.tap(...xy);
   assert.equal(await p.evaluate(() => S.q[0].length), 1);
+
+  await p.setViewportSize({ width: 1366, height: 768 });
+  await p.waitForFunction(() => W === 1366);
+  const tapMap = async (x, y) => {
+    const coords = await p.evaluate(([x, y]) => [sx(x), sy(y)], [x, y]);
+    await p.touchscreen.tap(...coords);
+  };
+  await tapMap(300, 630);
+  assert.equal(await p.evaluate(() => mode), '', 'Chạm cầu không mở câu cá');
+  await tapMap(246, 440);
+  assert.equal(await p.evaluate(() => mode), 'fish');
+  await tap('Đóng');
+  await tap('Toàn cảnh');
+  assert.ok(await p.evaluate(() => cam.z === fit));
+  await tapMap(385, 838);
+  assert.equal(await p.evaluate(() => mode), 'fish');
+  await tap('Đóng');
+  await tap('Toàn cảnh');
+  assert.ok(await p.evaluate(() => cam.z > fit));
+  // Every field must remain separate from the movable building slots.
+  assert.ok(
+    await p.evaluate(() =>
+      [0, 1, 2].every((layout) =>
+        S.plots.every((_, i) => {
+          const [x, y] = plot(i, layout);
+          return allLots().every((slot) => {
+            const [a, b] = lotsMap[slot];
+            return Math.abs(x - a) > 132 || y + 36 < b - 107 || y - 36 > b + 17;
+          });
+        }),
+      ),
+    ),
+  );
+  for (const [group, panels] of [
+    ['side', ['quests', 'ach', 'staff', 'news', 'gift', 'wear', 'biz']],
+    ['bar', ['farm', 'build', 'factory', 'production', 'stock', 'site', 'site', 'food']],
+  ]) {
+    const buttons = p.locator('#' + group + ' button');
+    assert.equal(await buttons.count(), panels.length);
+    for (const [index, expected] of panels.entries()) {
+      await buttons.nth(index).tap();
+      assert.equal(await p.evaluate(() => mode), expected, group + ' ' + index);
+      await tap('Đóng');
+    }
+  }
   assert.deepEqual(errors, []);
   console.log('OK • sắp xếp, lưu, đổi hướng, thuê, tạm dừng, tự động hóa, phím tắt');
 } finally {
