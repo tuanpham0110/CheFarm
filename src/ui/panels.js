@@ -83,6 +83,10 @@ function drawP() {
     n = S.chapter,
     priceList = { 6: 58, 7: 14, 8: 18, 9: 24, 10: 105, 11: 99 };
   switch (mode) {
+    case 'handbook':
+      title = 'Hướng dẫn chơi';
+      h = handbook();
+      break;
     case 'village':
       title = 'Hội làng Long Cốc';
       h = villagePanel();
@@ -116,6 +120,13 @@ function drawP() {
             : ib(ok ? 7 : 28, ok ? 'Nhận thưởng' : 'Đi tới', ok ? claim : travel, '', true)) +
           '</div>';
       });
+      if (S.showTutorial && n < 4)
+        h += lineP(
+          completed()
+            ? 'Chạm nút xanh ở nhiệm vụ đầu để nhận 35 vàng và 20 XP.'
+            : 'Chạm nút xanh để đi tới nơi làm nhiệm vụ.',
+        );
+      h += go('Hướng dẫn chơi', 'handbook');
       break;
     }
     case 'site': {
@@ -292,7 +303,17 @@ function drawP() {
             '</div>',
         ).join('') +
         '</div>';
-      h += ib(28, 'Chạy máy', () => queue(i), 'Chạy 1 mẻ', !ready(i));
+      const teaching = S.showTutorial && n === 3 && i === 0;
+      if (teaching && completed()) h += b('Mở Việc để nhận thưởng', () => openP('quests'), true);
+      else if (teaching && q.length && !ready(i))
+        h += lineP('Đợi đồng hồ đếm xong rồi chọn Thu để cất chè héo vào kho.');
+      h += ib(
+        28,
+        'Chạy máy',
+        () => queue(i),
+        'Chạy 1 mẻ',
+        !ready(i) && !(teaching && (completed() || q.length)),
+      );
       if (S.stock[out])
         h += ib(
           i == 5 ? 13 : 28,
@@ -502,6 +523,7 @@ function drawP() {
     case 'more':
       title = 'Nông trại';
       h =
+        go('Hướng dẫn chơi', 'handbook') +
         b(villageOnline ? 'Ghé vườn và đổi tên' : 'Đổi tên nhân vật', openGardens) +
         (villageOnline ? go('Hội làng Long Cốc', 'village') : '') +
         '<div class="row">' +

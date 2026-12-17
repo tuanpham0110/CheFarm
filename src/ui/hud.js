@@ -155,6 +155,7 @@ function setup() {
   $('bar').firstChild.id = 'questBtn';
 }
 function hud() {
+  updateLesson(true);
   if (villageOnline) villageHud();
   if (menuOpen) drawHands();
   let info =
@@ -212,6 +213,7 @@ function setTool(a) {
           .join('') + '<button onclick="setTool(-1)">×</button>';
   paintIcons($('tools'));
   if (a >= 0) $('tools').children[a].className = 'green';
+  if (S.showTutorial) updateLesson(true);
 }
 
 let hold,

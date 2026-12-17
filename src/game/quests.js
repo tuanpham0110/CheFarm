@@ -41,6 +41,10 @@ function advance() {
 function claim() {
   if (!completed()) return;
   S.chapter++;
+  if (S.showTutorial && S.chapter === 4) {
+    S.showTutorial = false;
+    say('Mẻ đầu đã xong! Xem tiếp ở Thêm → Hướng dẫn chơi.');
+  }
   S.xp += 20;
   S.gold += 35;
   just = false;

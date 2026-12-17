@@ -20,6 +20,7 @@
   "art/map.js",
   "art/icons.js",
   "ui/hud.js",
+  "ui/tutorial.js",
   "core/camera.js",
   "ui/input.js",
   "game/staff.js",

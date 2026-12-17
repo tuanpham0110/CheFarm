@@ -2,7 +2,10 @@ function start() {
   let fresh = !S.started;
   const restored = recovered;
   offline = floor(clamp(now() - S.last, 0, 14400));
-  if (fresh) S.last = now();
+  if (fresh) {
+    S.last = now();
+    S.showTutorial = true;
+  }
   S.started = true;
   $('intro').hidden = true;
   $('ui').hidden = false;
@@ -16,10 +19,8 @@ function start() {
     say(
       fresh ? 'Bản lưu bị lỗi. Đã giữ bản lỗi và tạo nông trại mới.' : 'Đã phục hồi từ bản lưu cũ.',
     );
-  else if (fresh) {
-    guide = { field: 1 };
-    say('Chạm vào nhân vật để gieo, tưới và hái');
-  } else if (offline >= 60) say('Chào mừng trở lại • Đã tính bù ' + floor(offline / 60) + ' phút');
+  else if (!fresh && offline >= 60)
+    say('Chào mừng trở lại • Đã tính bù ' + floor(offline / 60) + ' phút');
 }
 let prev = 0;
 function frame(ms) {
@@ -33,10 +34,13 @@ function frame(ms) {
   else {
     let delta = jobLast ? min(0.16, (ms - jobLast) / 1000) : 0;
     jobLast = ms;
-    if (S.jobs.length) farmerTick(delta);
+    const currentJob = S.jobs[0];
+    if (currentJob) farmerTick(delta);
+    if (S.showTutorial) updateLesson(currentJob !== S.jobs[0]);
     if (visiting()) drawVisit();
     else world();
     if (!draft) drawNeighbors();
+    if (S.showTutorial && !guide) drawLessonTarget();
     preview();
   }
 }
@@ -55,7 +59,7 @@ setInterval(() => {
   }
   if (mode) {
     let refresh =
-      old != S.sales + S.sent ||
+      (mode !== 'handbook' && old != S.sales + S.sent) ||
       stage != S.chapter ||
       ([
         'quests',

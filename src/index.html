@@ -57,7 +57,16 @@
         <button id="friends" hidden onclick="openGardens()">Ghé vườn</button>
       </div>
       <div id="side"></div>
-      <button id="hint"></button>
+      <aside id="hint" class="box" aria-label="Hướng dẫn từng bước" hidden>
+        <button id="hintAction" onclick="followLesson()">
+          <canvas id="hintIcon" width="80" height="80" aria-hidden="true"></canvas>
+          <span>
+            <strong id="hintTitle"></strong>
+            <span id="hintText"></span>
+          </span>
+        </button>
+        <button id="skipLesson" aria-label="Tắt hướng dẫn" onclick="toggleLesson(false)">×</button>
+      </aside>
       <div id="bar"></div>
       <div id="editControls"></div>
       <div id="opt">

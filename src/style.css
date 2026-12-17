@@ -191,12 +191,113 @@ button:active {
   height: 34px;
 }
 #hint {
-  top: max(66px, calc(54px + env(safe-area-inset-top)));
-  left: 9px;
-  max-width: min(48vw, 320px);
-  font-size: 13px;
-  text-align: left;
+  top: calc(94px + env(safe-area-inset-top));
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(94vw, 374px);
   align-items: center;
+  background: #fff4cf;
+  padding: 4px 7px 4px 4px;
+  gap: 3px;
+  border-radius: 19px;
+}
+#hintAction {
+  display: flex;
+  gap: 9px;
+  align-items: center;
+  flex: 1;
+  border: 0;
+  background: none;
+  box-shadow: none;
+  text-align: left;
+  padding: 3px;
+  font-size: 14px;
+  line-height: 1.24;
+}
+#hintIcon {
+  width: 41px;
+  height: 41px;
+  flex: none;
+  background: #e7efae;
+  border-radius: 50%;
+  padding: 3px;
+}
+#hintTitle,
+.bookIntro strong {
+  display: block;
+  color: #315c23;
+  font-size: 16px;
+  margin-bottom: 2px;
+}
+#skipLesson {
+  width: 33px;
+  height: 33px;
+  font-size: 22px;
+  padding: 0;
+  border-radius: 50%;
+  box-shadow: 0 2px #814925;
+}
+.bookIntro,
+.bookTopic summary {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.bookIntro {
+  padding: 5px 0 12px;
+}
+.bookTopic {
+  background: #ffe6af;
+  padding: 0 10px;
+  border-radius: 13px;
+  margin: 9px 0;
+}
+.bookTopic summary {
+  cursor: pointer;
+  min-height: 49px;
+  padding: 7px 0;
+  line-height: 1.25;
+}
+.bookTopic summary::-webkit-details-marker {
+  display: none;
+}
+.bookTopic summary::after {
+  content: '+';
+  margin-left: auto;
+  color: #386921;
+  font-size: 22px;
+}
+.bookTopic[open] summary::after {
+  content: '−';
+}
+.bookTopic[open] {
+  padding-bottom: 10px;
+}
+.bookTopic p {
+  margin: 0 0 6px;
+}
+@media (min-width: 800px) {
+  #hint {
+    top: max(12px, env(safe-area-inset-top));
+    left: 12px;
+    transform: none;
+    width: min(350px, calc(50vw - 180px));
+  }
+}
+@media (max-width: 799px) and (min-height: 511px) and (max-height: 660px) {
+  #hint {
+    top: calc(89px + env(safe-area-inset-top));
+    padding: 2px 5px;
+  }
+  #hintIcon {
+    display: none;
+  }
+  #hintAction {
+    font-size: 13px;
+  }
+  #hintTitle {
+    font-size: 14px;
+  }
 }
 #opt {
   right: 8px;
@@ -361,9 +462,33 @@ small {
     height: 26px;
   }
   #hint {
-    top: 52px;
+    top: 50px;
+    left: 6px;
+    transform: none;
+    width: min(32vw, 265px);
     padding: 4px;
   }
+  #hintIcon {
+    display: none;
+  }
+  #hintAction {
+    font-size: 13px;
+  }
+  #hintTitle {
+    font-size: 14px;
+  }
+  #skipLesson {
+    width: 29px;
+    height: 29px;
+  }
+}
+@media (max-height: 510px) and (max-width: 500px) {
+  #hint {
+    width: 94vw;
+    left: 3vw;
+  }
+}
+@media (max-height: 510px) {
   #opt {
     bottom: 66px;
     flex-direction: row;
