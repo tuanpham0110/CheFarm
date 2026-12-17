@@ -1,5 +1,6 @@
 let sky = can(2000, 600),
   ground = can(1680, 1180),
+  meadow = can(420, 360),
   bush = can(200, 132);
 
 // A single shoreline blends the stream into the fishing pond. The same path
@@ -7,13 +8,14 @@ let sky = can(2000, 600),
 const stream = new Path2D(
   'M 202 -30 C 191 75 315 175 265 293 ' +
     'S 152 448 223 562 C 282 657 252 706 219 790 ' +
-    'S 161 950 220 1062 Q 258 1130 230 1220 ' +
-    'L 348 1220 C 379 1099 275 1048 298 979 ' +
+    'S 161 950 220 1062 Q 258 1130 239 1180 ' +
+    'C 208 1420 -130 1300 -2500 1780 L -2500 1900 ' +
+    'C -75 1420 330 1540 354 1180 C 361 1099 275 1048 298 979 ' +
     'C 322 907 456 982 510 888 C 553 810 477 759 404 755 ' +
     'C 302 749 403 663 316 526 C 256 432 365 359 371 254 ' +
     'S 288 58 322 -30 Z',
 );
-function drawStream() {
+function paintWater() {
   c.save();
   c.lineJoin = 'round';
   for (const [color, width] of [
@@ -28,7 +30,6 @@ function drawStream() {
   }
   c.fillStyle = grad(0, 1180, '#3eacbb', '#54ced2', '#39afc5', '#4bc5be', '#36a1b6');
   c.fill(stream);
-  c.save();
   c.clip(stream);
   for (const [color, width] of [
     ['#70e4d34d', 62],
@@ -39,6 +40,12 @@ function drawStream() {
     c.lineWidth = width;
     c.stroke(stream);
   }
+  c.restore();
+}
+function drawStream() {
+  paintWater();
+  c.save();
+  c.clip(stream);
   for (let j = 0; j < 220; j++) {
     const x = 180 + R() * 220,
       y = R() * 1180;
@@ -86,7 +93,6 @@ function drawStream() {
     e(x - 3, y - 3, 9, 4, '#8ac664');
     if (x % 2) flower(x, y - 7, 5, '#ffb6c3');
   }
-  c.restore();
 }
 function drawRipples(edge) {
   if (sx(540) < 0 || sx(145) > W) return;
@@ -120,8 +126,7 @@ function drawRipples(edge) {
   c.restore();
 }
 function fishingSpot(x, y) {
-  if (y < (S.land === 1 && cam.z > fit + 0.01 ? 145 : 0) || y > MH || (y > 574 && y < 688))
-    return false;
+  if (y < (S.land === 1 && cam.z > fit + 0.01 ? 145 : 0) || (y > 574 && y < 688)) return false;
   return ground.getContext('2d').isPointInPath(stream, x, y);
 }
 function hill(x, y, w, h, top, mid, base) {
@@ -214,7 +219,6 @@ function scene() {
     }
   });
   ctx(ground, () => {
-    box(0, 0, 1680, 1180, grad(0, 1180, '#94c74b', '#b7da57', '#9ece49', '#85bb42'));
     for (let i = 0; i < 10500; i++) {
       let x = R() * 1680,
         y = R() * 1180;
@@ -222,6 +226,12 @@ function scene() {
       if (i % 8 == 0) line('#639e39aa', 2, x - 3, y - 4, x, y, x + 2, y - 6);
       if (i % 17 == 0) flower(x, y, 1.8, i % 3 ? '#fff8ce' : '#ffad55');
     }
+    // Reuse the grass texture beyond the farm when zoomed out.
+    ctx(meadow, () => c.drawImage(ground, 0, 0));
+    c.save();
+    c.globalCompositeOperation = 'destination-over';
+    box(0, 0, 1680, 1180, grad(0, 1180, '#94c74b', '#b7da57', '#9ece49', '#85bb42'));
+    c.restore();
     for (let p of [
       [-20, 644, 421, 646, 654, 590, 908, 609, 1260, 651, 1700, 604],
       [560, 0, 580, 297, 555, 535, 630, 819, 586, 1200],
@@ -257,16 +267,11 @@ function scene() {
       for (let x of [200, 300, 400]) box(x, y - 5, 8, 34, '#874224', 3);
     }
     for (let [x, y, l] of [
-      [587, 389, 6],
-      [985, 392, 6],
-      [629, 843, 6],
-      [979, 862, 5],
-      [1096, 858, 8],
-      [1384, 498, 8],
-      [404, 395, 3],
-      [542, 831, 3],
-      [625, 162, 4],
-      [929, 154, 5],
+      [587, 403, 2],
+      [985, 480, 2],
+      [629, 855, 2],
+      [1384, 517, 2],
+      [542, 831, 1],
     ]) {
       for (let j = 0; j < l; j++) {
         let a = x + sin(j * 0.7) * 10,
@@ -276,8 +281,23 @@ function scene() {
         if (j % 3 == 1) flower(a - 16, b + 2, 3, '#ffad4b');
       }
     }
-    for (let y of [35, 108, 1115])
-      for (let x = 0; x < 1750; x += 60)
-        if (y > 1100 || x < 585 || x > 950) c.drawImage(bush, x - 45, y - 36, 104, 70);
+    for (const [x, y] of [
+      [115, 316],
+      [89, 560],
+      [106, 947],
+      [1540, 344],
+      [1590, 527],
+      [1548, 873],
+    ])
+      tree(x, y, 0.9);
+    for (const [x, y] of [
+      [146, 86],
+      [487, 70],
+      [1356, 85],
+      [1601, 1105],
+      [875, 1134],
+      [195, 1090],
+    ])
+      c.drawImage(bush, x - 52, y - 35, 104, 70);
   });
 }

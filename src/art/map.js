@@ -39,27 +39,35 @@ function beginLandscape() {
   c.translate(sx(0), sy(0));
   c.scale(z, z);
   const ext = max(0, sx(0) / z);
-  if (ext > 0 || sy(MH) < H) box(-ext, edge, MW + ext * 2, MH + H / z, '#92c74b');
+  if (ext > 0 || sy(MH) < H) {
+    const height = (H - top) / z;
+    box(-ext, edge, MW + ext * 2, height, grad(0, MH, '#94c74b', '#b7da57', '#9ece49', '#85bb42'));
+    box(-ext, edge, MW + ext * 2, height, c.createPattern(meadow, 'repeat'));
+    // Carry the roads and water past the edges previously hidden by trees.
+    for (const [k, w] of [
+      ['#93b53e', 67],
+      ['#dfa957', 58],
+      ['#f6ce80', 52],
+    ]) {
+      if (ext > 0) {
+        line(k, w, -ext, 644, 4, 644);
+        line(k, w, MW - 4, 606, MW + ext, 606);
+      }
+      if (sy(MH) < H) line(k, w, 589, MH - 6, 570, MH + 160, 630, MH + 430, 590, MH + height);
+    }
+    if (sy(MH) < H) {
+      c.save();
+      c.beginPath();
+      c.rect(-ext, MH - 1, MW + ext * 2, height);
+      c.clip();
+      paintWater();
+      c.restore();
+    }
+  }
   c.drawImage(ground, 0, edge, MW, MH - edge, 0, edge, MW, MH - edge);
   drawRipples(edge);
-  if (sy(MH) < H) {
-    const depth = (H - sy(MH)) / z;
-    for (let y = 0; y < depth + 130; y += 100)
-      for (let x = -ext; x < MW + ext + 190; x += 145)
-        c.drawImage(bush, x - 118 + sin(y + x) * 33, MH - 70 + y + cos(x) * 15, 244, 161);
-  }
-  if (edge)
-    for (let j = 0; j < 26; j++) c.drawImage(bush, 67 * j - 23, edge - 42 + sin(j) * 10, 114, 69);
-  for (let j = 0; j < ext; j += 120)
-    for (let y = edge + 110; y < MH + 180; y += 110) {
-      tree(-j + sin(y) * 25, y, 1.35);
-      tree(MW + j + cos(y) * 25, y, 1.25);
-    }
-  for (let j = edge ? 2 : 0; j < 14; j++) {
-    const y = j * 93 + 28;
-    tree(94 + sin(j) * 36, y, 1.25);
-    tree(1550 + cos(j * 2) * 43, y, 1.35);
-  }
+  box(-ext, edge, MW + ext * 2, 48, grad(edge, edge + 48, '#94c74b', '#94c74b00'));
+  if (edge) for (const x of [296, 564, 1030, 1492]) c.drawImage(bush, x - 47, edge - 29, 94, 56);
 }
 function drawSite(i, x, y, state, view = S) {
   structure(i, x, y, view);
