@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width,initial-scale=1,user-scalable=no,viewport-fit=cover"
+    />
+    <title>CHE FARM • Long Cốc</title>
+    <meta
+      name="description"
+      content="Chăm đồi chè Long Cốc, chế biến, giao đơn và cùng dân làng góp sức cho mùa hái chè."
+    />
+    <meta name="theme-color" content="#38691d" />
+    <!-- styles -->
+  </head>
+  <body>
+    <canvas id="map"></canvas>
+    <div id="intro">
+      <canvas id="logo" width="1000" height="310"></canvas>
+      <div id="create" class="box"></div>
+    </div>
+    <div id="ui" hidden>
+      <div id="ding" class="box" hidden></div>
+      <div id="tip" hidden></div>
+      <div id="top"></div>
+      <div id="statusBar">
+        <button id="weather" data-tip="Giếng nước" onclick="openP('well')"></button>
+        <button id="village" class="green" hidden onclick="openP('village')">Hội làng</button>
+      </div>
+      <div id="side"></div>
+      <button id="hint"></button>
+      <div id="bar"></div>
+      <div id="editControls"></div>
+      <div id="opt">
+        <button onclick="zoom(1.24)">＋</button>
+        <button onclick="zoom(.81)">−</button>
+        <button onclick="homeCam()">⌖</button>
+      </div>
+      <div id="tools"></div>
+      <div id="ring"></div>
+    </div>
+    <div id="veil" hidden>
+      <section id="panel" role="dialog" aria-labelledby="title">
+        <h2>
+          <span id="title"></span>
+          <button aria-label="Đóng" onclick="closeP()">×</button>
+        </h2>
+        <div id="body"></div>
+      </section>
+    </div>
+    <div id="toast" role="status" hidden></div>
+    <dialog id="conflict" class="box" oncancel="event.preventDefault()">
+      <h2>Nông trại đã mở ở tab khác</h2>
+      <p>Tab này đã dừng để giữ tiến trình mới nhất. Tải lại để chơi tiếp tại đây.</p>
+      <button class="green" onclick="location.reload()">Tải lại</button>
+    </dialog>
+
+    <!-- scripts -->
+  </body>
+</html>
