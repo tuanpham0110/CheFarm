@@ -3,7 +3,7 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 import { Script } from 'node:vm';
 const read = (p, encoding = 'utf8') => readFileSync(new URL('../' + p, import.meta.url), encoding);
 export const modules = JSON.parse(read('src/order.json'));
-export function page(dev = false) {
+export function page(dev = false, village = false) {
   const fonts = [
     ['N', 'nunito.woff'],
     ['B', 'bevan.woff2'],
@@ -31,7 +31,10 @@ export function page(dev = false) {
     .map(([, file]) => read('assets/' + file.split('.')[0] + '-OFL.txt'))
     .join('\n')
     .replaceAll('--', '—');
-  const template = read('src/index.html');
+  const template = read('src/index.html').replace(
+    '<html lang="vi">',
+    village ? '<html lang="vi" data-village>' : '<html lang="vi">',
+  );
   for (const token of ['<!-- styles -->', '<!-- scripts -->'])
     if (template.split(token).length !== 2) throw Error('Missing or duplicate ' + token);
   return template
@@ -41,7 +44,7 @@ export function page(dev = false) {
 if (process.argv[1] && pathToFileURL(process.argv[1]).href === import.meta.url) {
   const out = new URL('../dist/', import.meta.url);
   mkdirSync(out, { recursive: true });
-  const html = page();
+  const html = page(false, process.argv.includes('--village'));
   writeFileSync(new URL('index.html', out), html);
   console.log(fileURLToPath(out) + 'index.html', Buffer.byteLength(html), 'bytes');
 }
