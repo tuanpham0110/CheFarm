@@ -1,6 +1,6 @@
 {
   "name": "che-farm",
-  "version": "4.1.0",
+  "version": "4.2.0",
   "private": true,
   "type": "module",
   "description": "CHE FARM • Nông trại chè Long Cốc",
@@ -11,7 +11,7 @@
     "build:vercel": "node scripts/build.mjs --village",
     "build:online": "node scripts/online.mjs",
     "preview:online": "npm run build:online && node scripts/preview-online.mjs",
-    "test:online": "npm run build:online && node tests/online.mjs",
+    "test:online": "npm run build:online && node tests/online.mjs && node tests/social.mjs",
     "preview": "node scripts/server.mjs --dist",
     "test": "npm run build && node --test tests/*.test.mjs",
     "test:browser": "npm run build && node tests/browser.mjs && node tests/farm.mjs",

@@ -2,7 +2,14 @@
 
 [Chơi ngay trên Vercel](https://che-farm-long-coc.vercel.app) · [Kết quả rà soát và kiểm thử](docs/REVIEW-4.1.md)
 
-Bản 4.1.0 có hai cách chơi. Bản web kết nối các nông trại qua Hội làng Long Cốc. Mở `dist/index.html` để chơi riêng, kể cả khi không có mạng. Cả hai bản dùng Canvas 2D và giao diện tiếng Việt.
+Bản 4.2.0 có hai cách chơi. Bản web kết nối các nông trại qua Hội làng Long Cốc, ghé vườn và chat. Mở `dist/index.html` để chơi riêng, kể cả khi không có mạng. Cả hai bản dùng Canvas 2D và giao diện tiếng Việt.
+
+## Đặt tên, ghé vườn và chat
+
+- Nhập tên dài từ 1 đến 16 ký tự khi tạo nhân vật. Để đổi tên trong game, mở **Thêm** rồi chọn **Ghé vườn và đổi tên**. Bản lưu cũ được gán tên tạm và giữ nguyên tiến trình.
+- Vườn mặc định riêng tư. Trên web, đánh dấu **Mở vườn cho khách và trò chuyện** khi tạo nhân vật, hoặc vào **Ghé vườn** và chọn **Mở vườn và bật chat**. Cả hai người cần mở vườn. Chọn một chủ vườn đang ở nhà, bấm **Ghé thăm** và chạm đất để đi lại. Khách chỉ xem, không tiêu tài nguyên hay tác động lên vườn của chủ.
+- Nhấn **Chat** để trò chuyện cùng những người đang trong vườn. Nút **Ẩn** ẩn tin của người đó trên máy bạn đến khi tải lại. Bấm **Về nhà** để trở về. Muốn ngừng chia sẻ, vào **Ghé vườn** và chọn **Đóng vườn và tắt chat**.
+- Tên hiển thị không phải tài khoản xác thực và có thể trùng nhau. Chỉ dùng biệt danh, tránh chia sẻ thông tin cá nhân. Khi mở vườn, người chơi khác thấy tên, ngoại hình, cấp, vị trí, hoạt động và cảnh nông trại. Chat hiển thị tối đa 30 tin gần nhất trong 10 phút. Máy chủ cập nhật sau khoảng 2–5 giây và ẩn vườn khi không có tín hiệu trong 35 giây.
 
 ## Hội làng Long Cốc
 
@@ -50,7 +57,9 @@ npm run preview
 
 Dự án `pham-duc-tuan/che-farm-long-coc` dùng `vercel.json` ở thư mục gốc. Chạy `npm test` và `vercel deploy --prod` trong thư mục đã liên kết. Vercel chạy `npm run build:vercel` và xuất bản `dist/index.html` cùng hàm `api/village.js`. Khi chuyển máy, dùng `vercel link --project che-farm-long-coc --scope pham-duc-tuan` trước khi triển khai. Không đưa `.env.local` hoặc `.vercel/` vào Git.
 
-Hội làng trên Vercel dùng chung máy chủ D1 với [trang cũ](https://che-farm-long-coc.kh-ng-gian-l-4301.chatgpt.site). Giữ trang cũ hoạt động khi còn sử dụng API này. Tiến trình cá nhân lưu theo địa chỉ web nên người chơi đang dùng bản cũ có thể tiếp tục tại đó. Bản HTML mở trực tiếp từ máy được tạo bằng `npm run build` và không có Hội làng.
+Hội làng, ghé vườn và chat trên Vercel dùng chung máy chủ D1 với [trang Sites](https://che-farm-long-coc.kh-ng-gian-l-4301.chatgpt.site) qua `api/village.js` và `api/garden.js`. Giữ trang Sites hoạt động khi còn sử dụng các API này. Tiến trình cá nhân lưu theo địa chỉ web nên người chơi đang dùng bản cũ có thể tiếp tục tại đó. Bản HTML mở trực tiếp từ máy được tạo bằng `npm run build` và không có kết nối cộng đồng.
+
+Chạy `node scripts/branding.mjs` sau khi build để tạo lại biểu tượng và ảnh chia sẻ từ mã vẽ nhân vật và đồi chè của game. Cần Playwright và Chromium như phần kiểm thử. Build Vercel sao chép hai ảnh PNG vào dist.
 
 ## Kiểm thử và triển khai Hội làng
 
