@@ -2,7 +2,13 @@
 
 [Chơi ngay trên Vercel](https://che-farm-long-coc.vercel.app) · [Kết quả rà soát và kiểm thử](docs/REVIEW-4.1.md)
 
-Bản 4.2.0 có hai cách chơi. Bản web kết nối các nông trại qua Hội làng Long Cốc, ghé vườn và chat. Mở `dist/index.html` để chơi riêng, kể cả khi không có mạng. Cả hai bản dùng Canvas 2D và giao diện tiếng Việt.
+Bản 4.3.0 có hai cách chơi. Bản web kết nối các nông trại qua Hội làng Long Cốc, ghé vườn và chat. Mở `dist/index.html` để chơi riêng, kể cả khi không có mạng. Cả hai bản dùng Canvas 2D và giao diện tiếng Việt.
+
+## Hướng dẫn chơi
+
+- Nông trại mới có hướng dẫn 5 bước. Chạm ô sáng để gieo, tưới và hái búp. Vào **Việc** nhận thưởng từng nhiệm vụ, sau đó xây **Giàn phơi**, chạy một mẻ và thu chè héo. Chạm thẻ hướng dẫn để tìm đúng ô hoặc mở bảng cần dùng.
+- Nhấn **×** để tắt. Vào **Thêm → Hướng dẫn chơi** để bật lại nếu chưa hoàn thành mẻ đầu. Bản lưu cũ giữ nguyên tiến độ và chỉ bật hướng dẫn khi bạn chọn.
+- Mở cẩm nang từ **Thêm** hoặc **Việc** bất cứ lúc nào. Bản web có thêm hai mục về Hội làng, ghé vườn và chat.
 
 ## Đặt tên, ghé vườn và chat
 
