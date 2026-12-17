@@ -1,0 +1,14 @@
+.github/
+.git/
+docs/
+sites/
+tests/
+test-results/
+node_modules/
+dist/
+*.zip
+*.tar.gz
+*.log
+.env*
+netlify.toml
+README.md
