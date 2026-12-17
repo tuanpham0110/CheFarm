@@ -19,6 +19,23 @@ function brand() {
       txt('CHE FARM', 500, y, 134, grad(49, 176, '#fffdec', '#fff0ac', '#ffc850'), k, w, 'B');
   });
 }
+function playerName(value) {
+  const name = value.normalize('NFC').trim().replace(/\s+/g, ' ');
+  return /^[\p{L}\p{N} _-]{1,16}$/u.test(name) && /[\p{L}\p{N}]/u.test(name) ? name : '';
+}
+function validNameInput(input) {
+  const name = playerName(input.value);
+  input.setCustomValidity(name ? '' : 'Nhập 1–16 chữ cái, chữ số, dấu cách, - hoặc _.');
+  if (!name) input.reportValidity();
+  return name;
+}
+function createPlayer() {
+  const name = validNameInput($('nickname'));
+  if (!name) return;
+  S.name = name;
+  S.sharing = villageOnline && $('shareGarden').checked;
+  start();
+}
 function choose() {
   let html = '';
   [
@@ -35,7 +52,7 @@ function choose() {
         v
           .map(
             (b, j) =>
-              '<button aria-label="' +
+              '<button type="button" aria-label="' +
               (i == 3 ? a + ' ' + (j + 1) : b) +
               '" aria-pressed="' +
               (S.looks[i] === j) +
@@ -52,8 +69,7 @@ function choose() {
           .join('') +
         '</div>'),
   );
-  $('create').innerHTML =
-    html + '<button id="go" class="green" onclick="start()">Vào nông trại  ›</button>';
+  $('choices').innerHTML = html;
 }
 function opening() {
   let rect = $('create').getBoundingClientRect(),

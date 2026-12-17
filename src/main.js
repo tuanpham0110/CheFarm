@@ -95,6 +95,13 @@ document.addEventListener('visibilitychange', () => {
 window.onpagehide = save;
 window.onresize = resize;
 loadFarm();
+if (typeof S.name !== 'string' || !playerName(S.name))
+  S.name = 'Nông dân ' + (1000 + floor(Math.random() * 9000));
+$('nickname').value = S.name;
+$('nickname').onfocus = function () {
+  this.select();
+};
+$('shareChoice').hidden = !villageOnline;
 scene();
 resize();
 choose();

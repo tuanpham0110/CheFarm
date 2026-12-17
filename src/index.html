@@ -27,7 +27,25 @@
     <canvas id="map"></canvas>
     <div id="intro">
       <canvas id="logo" width="1000" height="310"></canvas>
-      <div id="create" class="box"></div>
+      <form id="create" class="box" onsubmit="event.preventDefault();createPlayer()">
+        <div class="row nameRow">
+          <label for="nickname">Tên gọi</label>
+          <input
+            id="nickname"
+            aria-label="Tên nhân vật"
+            autocomplete="nickname"
+            maxlength="16"
+            required
+            placeholder="Tên nhân vật"
+          />
+        </div>
+        <div id="choices"></div>
+        <label class="shareChoice" id="shareChoice" hidden>
+          <input type="checkbox" id="shareGarden" />
+          Mở vườn cho khách và trò chuyện
+        </label>
+        <button type="submit" id="go" class="green">Vào nông trại</button>
+      </form>
     </div>
     <div id="ui" hidden>
       <div id="ding" class="box" hidden></div>
