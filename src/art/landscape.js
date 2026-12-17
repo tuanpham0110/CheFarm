@@ -1,6 +1,129 @@
 let sky = can(2000, 600),
   ground = can(1680, 1180),
   bush = can(200, 132);
+
+// A single shoreline blends the stream into the fishing pond. The same path
+// clips the moving reflections and handles taps in world coordinates.
+const stream = new Path2D(
+  'M 202 -30 C 191 75 315 175 265 293 ' +
+    'S 152 448 223 562 C 282 657 252 706 219 790 ' +
+    'S 161 950 220 1062 Q 258 1130 230 1220 ' +
+    'L 348 1220 C 379 1099 275 1048 298 979 ' +
+    'C 322 907 456 982 510 888 C 553 810 477 759 404 755 ' +
+    'C 302 749 403 663 316 526 C 256 432 365 359 371 254 ' +
+    'S 288 58 322 -30 Z',
+);
+function drawStream() {
+  c.save();
+  c.lineJoin = 'round';
+  for (const [color, width] of [
+    ['#80af43', 40],
+    ['#b98348', 27],
+    ['#efbb70', 21],
+    ['#ffe1a0', 12],
+  ]) {
+    c.strokeStyle = color;
+    c.lineWidth = width;
+    c.stroke(stream);
+  }
+  c.fillStyle = grad(0, 1180, '#3eacbb', '#54ced2', '#39afc5', '#4bc5be', '#36a1b6');
+  c.fill(stream);
+  c.save();
+  c.clip(stream);
+  for (const [color, width] of [
+    ['#70e4d34d', 62],
+    ['#8cebd68c', 30],
+    ['#d4ffe7aa', 9],
+  ]) {
+    c.strokeStyle = color;
+    c.lineWidth = width;
+    c.stroke(stream);
+  }
+  for (let j = 0; j < 220; j++) {
+    const x = 180 + R() * 220,
+      y = R() * 1180;
+    e(x, y, 6 + R() * 18, 1 + R() * 3, j % 2 ? '#eeffde28' : '#16678416');
+  }
+  // The wooden footbridge casts a soft shadow on the water.
+  box(180, 600, 250, 100, grad(600, 700, '#154b4155', '#154b4155', '#154b4100'));
+  c.restore();
+  for (const [x, y, dir] of [
+    [248, 144, -1],
+    [374, 207, 1],
+    [252, 326, -1],
+    [322, 384, 1],
+    [190, 457, -1],
+    [312, 518, 1],
+    [354, 692, 1],
+    [222, 752, -1],
+    [507, 813, 1],
+    [434, 932, 1],
+    [192, 979, -1],
+    [340, 1102, 1],
+  ]) {
+    for (let k = 0; k < 3; k++) {
+      const px = x + dir * (k - 1) * 10,
+        py = y + sin(k * 7) * 14,
+        r = 6 + R() * 7;
+      e(px, py + 3, r + 3, r * 0.64, '#225d4844');
+      e(px, py, r, r * 0.76, '#827961');
+      e(px - 1, py - 3, r * 0.91, r * 0.53, '#cbc5a2');
+      e(px - 3, py - 5, r * 0.48, r * 0.24, '#eee2bd');
+    }
+    for (let k = -1; k <= 1; k++) leaf(x + dir * 12, y + 2, 0.47 + R() * 0.44, k * 0.54, '#629936');
+  }
+  for (const [x, y] of [
+    [288, 808],
+    [325, 782],
+    [442, 814],
+    [473, 867],
+    [359, 899],
+    [379, 872],
+    [255, 870],
+  ]) {
+    e(x, y + 3, 16, 9, '#227d79');
+    e(x, y, 16, 9, '#55ac64');
+    e(x - 3, y - 3, 9, 4, '#8ac664');
+    if (x % 2) flower(x, y - 7, 5, '#ffb6c3');
+  }
+  c.restore();
+}
+function drawRipples(edge) {
+  if (sx(540) < 0 || sx(145) > W) return;
+  c.save();
+  c.clip(stream);
+  c.beginPath();
+  c.rect(0, edge + 26, MW, 550 - edge);
+  c.rect(0, 690, MW, MH - 690);
+  c.clip();
+  c.lineCap = 'round';
+  c.lineWidth = 2.3;
+  for (let j = 0; j < 80; j++) {
+    const f = (j * 0.618 + t * 0.19) % 1,
+      x = 205 + ((j * 113) % 145),
+      y = ((j * 179) % 1120) + f * 35,
+      length = 6 + sin(f * PI) * 10;
+    c.globalAlpha = 0.74 * sin(f * PI);
+    c.strokeStyle = '#ecfff2';
+    c.beginPath();
+    c.moveTo(x - length, y);
+    c.quadraticCurveTo(x, y + 3, x + length, y);
+    c.stroke();
+  }
+  for (let j = 0; j < 4; j++) {
+    const f = (t * 0.32 + j * 0.25) % 1;
+    c.globalAlpha = 0.68 * (1 - f);
+    c.beginPath();
+    c.ellipse(310 + j * 37, 839 + sin(j * 9) * 36, 6 + f * 27, 2 + f * 8, 0, 0, 2 * PI);
+    c.stroke();
+  }
+  c.restore();
+}
+function fishingSpot(x, y) {
+  if (y < (S.land === 1 && cam.z > fit + 0.01 ? 145 : 0) || y > MH || (y > 574 && y < 688))
+    return false;
+  return ground.getContext('2d').isPointInPath(stream, x, y);
+}
 function hill(x, y, w, h, top, mid, base) {
   at(x, y, 1, () => {
     c.beginPath();
@@ -123,26 +246,7 @@ function scene() {
           );
         }
     }
-    let stream = [270, -50, 340, 249, 257, 469, 321, 727, 240, 946, 324, 1200];
-    for (let [k, w] of [
-      ['#72a33b', 156],
-      ['#cc924f', 141],
-      ['#ffda92', 125],
-      ['#9be6ce', 113],
-      ['#55c8c8', 98],
-      ['#40b8c7', 74],
-    ])
-      line(k, w, ...stream);
-    e(390, 855, 157, 108, '#eac477');
-    e(390, 855, 150, 101, '#6bdacd');
-    e(390, 855, 135, 90, '#44baca');
-    for (let i = 0; i < 24; i++) {
-      let a = R() * 6.28,
-        x = 390 + cos(a) * R() * 133,
-        y = 855 + sin(a) * R() * 83;
-      e(x, y, 14, 8, '#359765');
-      if (i % 3 == 0) flower(x, y - 7, 5, '#ffacce');
-    }
+    drawStream();
     for (let i = 0; i < 14; i++) {
       let x = 199 + i * 15;
       box(x, 595 + abs(i - 7) * 2, 15, 85, '#824428', 4);
@@ -160,7 +264,7 @@ function scene() {
       [1096, 858, 8],
       [1384, 498, 8],
       [404, 395, 3],
-      [412, 805, 4],
+      [542, 831, 3],
       [625, 162, 4],
       [929, 154, 5],
     ]) {
@@ -173,6 +277,7 @@ function scene() {
       }
     }
     for (let y of [35, 108, 1115])
-      for (let x = 0; x < 1750; x += 60) c.drawImage(bush, x - 45, y - 36, 104, 70);
+      for (let x = 0; x < 1750; x += 60)
+        if (y > 1100 || x < 585 || x > 950) c.drawImage(bush, x - 45, y - 36, 104, 70);
   });
 }
