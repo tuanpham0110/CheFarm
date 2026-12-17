@@ -28,6 +28,8 @@ function run(i) {
   }
 }
 function openP(m, i = 0) {
+  if (visiting()) return;
+  hideChat();
   closeMenu();
   if (m == 'quests' && S.chapter >= 14) guide = null;
   let idx = { market: 7, ship: 12, machine: i }[m];
@@ -500,6 +502,7 @@ function drawP() {
     case 'more':
       title = 'Nông trại';
       h =
+        b(villageOnline ? 'Ghé vườn và đổi tên' : 'Đổi tên nhân vật', openGardens) +
         (villageOnline ? go('Hội làng Long Cốc', 'village') : '') +
         '<div class="row">' +
         [1, 5, 7, 8]
@@ -771,7 +774,8 @@ function drawP() {
       break;
     case 'neighbor':
       title = 'Ghé làng bên';
-      h =
+      if (villageOnline) h += b('Ghé vườn người chơi', openGardens, true);
+      h +=
         (villageOnline ? go('Góp sức cùng người chơi ở Hội làng', 'village') : '') +
         '<canvas id="preview" width="280" height="150"></canvas>' +
         lineP('Vườn của các nhân vật trong game');

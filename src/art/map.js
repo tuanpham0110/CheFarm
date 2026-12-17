@@ -24,6 +24,12 @@ function world() {
     if (f >= 1) pan = null;
   }
   spots = [];
+  const z = cam.z;
+  beginLandscape();
+  drawHomeFarm(z);
+}
+// Leaves the context in world coordinates for either farm renderer.
+function beginLandscape() {
   let z = cam.z,
     top = sy(0),
     left = sx(0);
@@ -69,7 +75,8 @@ function world() {
   if (south > 0)
     for (let j = 0; j < MW / 65; j++)
       c.drawImage(bush, 65 * j - 15, MH - 7 + sin(j * 4) * 7, 124, 85);
-
+}
+function drawHomeFarm(z) {
   for (let j = 0; j < 3; j++) {
     let [x, y] = plot(6 * j + 1);
     if (j >= S.land) {

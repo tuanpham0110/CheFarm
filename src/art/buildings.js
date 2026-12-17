@@ -102,8 +102,11 @@ function truck(x, y) {
     }
   });
 }
-function structure(i, x, y) {
-  let active = i < 6 && S.q[i].length > ready(i) && S.stock[outputs[i]] + ready(i) < cap();
+function structure(i, x, y, view = S) {
+  let active =
+    view !== S
+      ? view.sites[i] === 3
+      : i < 6 && S.q[i].length > ready(i) && S.stock[outputs[i]] + ready(i) < cap();
   at(x, y, 0.88, () => {
     e(0, 0, 81, 18, '#40612b55');
     if (i == 0) {
@@ -187,11 +190,11 @@ function structure(i, x, y) {
     }
     if (i == 6 || i == 11 || i == 14) {
       house(
-        i == 11 ? '#419bb0' : i == 6 && S.house == 1 ? '#eeb537' : '#d96335',
+        i == 11 ? '#419bb0' : i == 6 && view.house == 1 ? '#eeb537' : '#d96335',
         i == 11 ? '#255965' : '#97451e',
-        i == 6 && S.house == 1,
+        i == 6 && view.house == 1,
       );
-      if (i == 11 || (i == 6 && S.house == 3)) {
+      if (i == 11 || (i == 6 && view.house == 3)) {
         crate(59, 0);
         crate(69, -24);
       }
@@ -213,7 +216,7 @@ function structure(i, x, y) {
     }
     if (i == 9 || i == 10) {
       fence(0, -36);
-      if (S.animals[i - 9]) {
+      if (view.animals[i - 9]) {
         at(-33, -23, 0.62, () => house('#de6736', '#963819'));
         pet(30 + sin(t) * 5, -8, i - 5, 1.3);
       } else txt('＋', 0, -24, 29, 'white', '#654225');
@@ -221,14 +224,15 @@ function structure(i, x, y) {
     }
     if (i == 12) {
       box(-77, -68, 154, 71, '#c59761', 7);
-      if (S.trucks.length && !S.trucks.every(Boolean)) truck(0, -7);
+      if (view === S && S.trucks.length && !S.trucks.every(Boolean)) truck(0, -7);
       else {
         crate(-30, -12);
         crate(17, -12);
       }
     }
   });
-  if ([9, 10].includes(i) && S.animals[i - 9] > 0 && !sec(S.animals[i - 9])) icon(7, x, y - 95, 56);
+  if (view === S && [9, 10].includes(i) && S.animals[i - 9] > 0 && !sec(S.animals[i - 9]))
+    icon(7, x, y - 95, 56);
 }
 function tag(v, x, y) {
   c.font = 'bold 13px N';

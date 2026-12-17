@@ -54,6 +54,7 @@
       <div id="statusBar">
         <button id="weather" data-tip="Giếng nước" onclick="openP('well')"></button>
         <button id="village" class="green" hidden onclick="openP('village')">Hội làng</button>
+        <button id="friends" hidden onclick="openGardens()">Ghé vườn</button>
       </div>
       <div id="side"></div>
       <button id="hint"></button>
@@ -67,6 +68,56 @@
       <div id="tools"></div>
       <div id="ring"></div>
     </div>
+    <section id="visitBar" hidden>
+      <button onclick="returnHome()">Về nhà</button>
+      <div>
+        <strong id="visitingName"></strong>
+        <span id="visitingAction"></span>
+      </div>
+      <button onclick="openGardens()">Đổi vườn</button>
+    </section>
+    <button hidden id="chatToggle" onclick="toggleChat()">Trò chuyện</button>
+    <section id="chatDock" class="box" hidden>
+      <header>
+        <strong id="chatTitle"></strong>
+        <button aria-label="Thu gọn chat" onclick="toggleChat()">×</button>
+      </header>
+      <div id="chatLog" role="log" aria-live="polite"></div>
+      <small id="chatStatus"></small>
+      <form id="sendChat">
+        <input
+          id="chatText"
+          maxlength="160"
+          placeholder="Nói gì với mọi người…"
+          aria-label="Tin nhắn"
+          autocomplete="off"
+          required
+        />
+        <button class="green">Gửi</button>
+      </form>
+    </section>
+    <dialog id="gardens" class="box">
+      <header>
+        <strong>Hàng xóm</strong>
+        <button aria-label="Đóng danh sách" onclick="$('gardens').close()">×</button>
+      </header>
+      <form id="profile">
+        <label for="rename">Tên nhân vật</label>
+        <div class="row">
+          <input id="rename" required maxlength="16" autocomplete="nickname" />
+          <button>Lưu tên</button>
+        </div>
+      </form>
+      <div id="onlineOptions">
+        <p>
+          Tên, nhân vật và hoạt động trong vườn được chia sẻ khi mở vườn. Mọi người trong cùng vườn
+          đều đọc được chat.
+        </p>
+        <button id="sharing" onclick="changeSharing()"></button>
+        <div id="gardenStatus" role="status"></div>
+        <div id="farmList"></div>
+      </div>
+    </dialog>
     <div id="veil" hidden>
       <section id="panel" role="dialog" aria-labelledby="title">
         <h2>

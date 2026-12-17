@@ -42,7 +42,7 @@ function focusAt(x, y, field = false) {
   focusTime = t;
   move(x + 50, y + 68);
 }
-function plot(i) {
+function plot(i, layout = S.layout) {
   let [x, y] = tall
       ? [
           [446, 314],
@@ -57,8 +57,8 @@ function plot(i) {
     col = (i % 3) - 1,
     row = floor((i % 6) / 3);
   return [
-    x + col * 109 + (row - 0.5) * (S.layout == 1 ? 26 : 0),
-    y + row * 73 + abs(col) * (S.layout == 2 ? -18 : 0),
+    x + col * 109 + (row - 0.5) * (layout == 1 ? 26 : 0),
+    y + row * 73 + abs(col) * (layout == 2 ? -18 : 0),
   ];
 }
 function arrange() {

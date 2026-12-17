@@ -157,7 +157,11 @@ function setup() {
 function hud() {
   if (villageOnline) villageHud();
   if (menuOpen) drawHands();
-  let info = S.water + ' • ' + weather[S.weather] + ' • ' + new Date().toTimeString().slice(0, 5);
+  let info =
+    S.water +
+    ' • ' +
+    weather[S.weather] +
+    (villageOnline && W < 500 ? '' : ' • ' + new Date().toTimeString().slice(0, 5));
   if ($('weather').dataset.k != info) {
     $('weather').innerHTML = ico(1, 18) + info;
     $('weather').dataset.k = info;

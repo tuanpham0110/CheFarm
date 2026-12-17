@@ -25,5 +25,7 @@
   "game/staff.js",
   "ui/layout.js",
   "ui/shortcuts.js",
+  "game/social.js",
+  "art/visit.js",
   "main.js"
 ]

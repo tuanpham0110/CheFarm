@@ -7,6 +7,7 @@ function start() {
   $('intro').hidden = true;
   $('ui').hidden = false;
   setup();
+  setupSocial();
   tick();
   hud();
   save();
@@ -33,7 +34,9 @@ function frame(ms) {
     let delta = jobLast ? min(0.16, (ms - jobLast) / 1000) : 0;
     jobLast = ms;
     if (S.jobs.length) farmerTick(delta);
-    world();
+    if (visiting()) drawVisit();
+    else world();
+    if (!draft) drawNeighbors();
     preview();
   }
 }

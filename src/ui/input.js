@@ -80,6 +80,7 @@ cv.onpointerup = (e) => {
     return;
   }
   if (!drag && !pts.size) {
+    if (visiting()) return walkInGarden(...point(e.clientX, e.clientY));
     let [x, y] = point(e.clientX, e.clientY),
       a = spots.find((v) => abs(v.x - x) < v.w && abs(v.y - y) < v.h);
     if (a) a.fn();
@@ -102,6 +103,9 @@ $('veil').onpointerdown = (e) => {
 };
 document.addEventListener('keydown', (event) => {
   if (event.key !== 'Escape' || !S.started || stale) return;
+  if ($('gardens').open) return;
+  if (!$('chatDock').hidden) return hideChat();
+  if (visiting()) return returnHome();
   if (mode) closeP();
   else if (draft) finishLayout(false);
   else if (menuOpen || tool >= 0) setTool(-1);
