@@ -34,6 +34,8 @@ try {
   await p.setViewportSize({ width: 390, height: 844 });
   await p.waitForFunction(() => tall);
   await tap('Nhân công');
+  // A clock boundary between taps must not let the seeder finish a job before pause.
+  await p.clock.setFixedTime(new Date());
   await tap('Thuê · 24 vàng');
   await tap('Tạm dừng');
   await p.evaluate(() => {
